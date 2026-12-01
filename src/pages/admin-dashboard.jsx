@@ -10,7 +10,7 @@ import Footer from '../components/Footer'
 import { EditTCWorkOrderModal, EditShopWorkOrderModal, AdminNotesDisplay, HoursFlag, canEditWorkOrders } from '../components/EditWorkOrderModal';
 import PrintCostCalculator from '../components/PrintCostCalculator';
 import { PrintCostTotal } from '../components/PrintCostCalculator';
-import { InvoiceStatsSection } from '../components/admin';
+import { InvoiceStatsSection, CustomerCreditApplicationsView } from '../components/admin';
 const formatTime = (timeStr) => {
   if (!timeStr) return '';
   const [hours, minutes] = timeStr.split(':');
@@ -158,6 +158,8 @@ const [editingHydrovacWo, setEditingHydrovacWo] = useState(null);
 const [editHydrovacWo, setEditHydrovacWo] = useState({});
 const [hydrovacWoSaving, setHydrovacWoSaving] = useState(false);
 const [hydrovacWoSaveMsg, setHydrovacWoSaveMsg] = useState('');
+const [creditApps, setCreditApps] = useState([]);
+const [creditAppsDate, setCreditAppsDate] = useState(new Date());
 const [leaveRequests, setLeaveRequests] = useState([]);
 const [leavePage, setLeavePage] = useState(0);
 const [pendingShopWos, setPendingShopWos] = useState([]);
@@ -548,6 +550,15 @@ const fetchHydrovacWoForDay = async (date) => {
     const res = await axios.get(`/hydrovac-work-orders?date=${dateStr}`);
     setHydrovacWoList(res.data || []);
   } catch (e) { setHydrovacWoList([]); }
+};
+
+const fetchCreditApps = async () => {
+  try {
+    const res = await axios.get('https://tbs-server.onrender.com/customer-credit-applications');
+    setCreditApps(res.data || []);
+  } catch (e) {
+    console.error('Failed to fetch credit applications:', e);
+  }
 };
 
 const fetchLeaveRequests = async () => {
@@ -1146,6 +1157,9 @@ useEffect(() => {
       <button className={`btn ${viewMode === 'hydrovacwo' ? 'active' : ''}`} onClick={() => { setViewMode('hydrovacwo'); fetchMonthlyHydrovacWo(hydrovacWoDate); fetchHydrovacWoForDay(hydrovacWoDate); }}>Hydrovac WOs</button>
       <button className={`btn ${viewMode === 'complaints' ? 'active' : ''}`} onClick={() => setViewMode('complaints')}>Complaints</button>
       <button className={`btn ${viewMode === 'tasks' ? 'active' : ''}`} onClick={() => setViewMode('tasks')}>Tasks</button>
+      {JSON.parse(localStorage.getItem('adminUser') || '{}').email === 'trafficandbarriersolutions.ap@gmail.com' && (
+        <button className={`btn ${viewMode === 'creditapps' ? 'active' : ''}`} onClick={() => { setViewMode('creditapps'); fetchCreditApps(); }}>Credit Applications</button>
+      )}
       {salaryAdminEmails.has(JSON.parse(localStorage.getItem('adminUser') || '{}').email) && (
         <button className={`btn ${viewMode === 'timeclock' ? 'active' : ''}`} onClick={async () => {
           setViewMode('timeclock');
@@ -1910,6 +1924,12 @@ selected={
       ))}
       {hydrovacWoList.length === 0 && <p>No hydrovac work orders on this day.</p>}
     </div>
+  </>
+)}
+{viewMode === 'creditapps' && (
+  <>
+    <h3>New Customer & Credit Applications ({creditApps.length})</h3>
+    <CustomerCreditApplicationsView appsList={creditApps} />
   </>
 )}
 {viewMode === 'tasks' && (
