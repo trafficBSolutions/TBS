@@ -15,61 +15,74 @@ const states = [
   'VA','WA','WV','WI','WY'
 ];
 
-const paymentTermsOptions = ['Net 15', 'Net 30', 'Net 45', 'Net 60', 'COD', 'Other'];
+const emptyRef = () => ({ companyName: '', contactName: '', phone: '', email: '' });
+
+const INIT = {
+  // 01
+  companyName: '', dba: '', address: '', city: '', state: '', zip: '',
+  mainPhone: '', companyEmail: '', primaryContact: '', primaryContactTitle: '',
+  primaryContactPhone: '', primaryContactEmail: '', businessType: '', yearsInBusiness: '',
+  // 02
+  apContactName: '', apDirectPhone: '', invoiceEmail: '', alternateEmail: '',
+  poRequired: '', creditLimit: '', billingInstructions: '',
+  // 03
+  references: [emptyRef(), emptyRef(), emptyRef()],
+  // 04
+  paymentMethod: '',
+  // 05
+  bankName: '', accountHolderName: '', abaRouting: '', accountNumber: '',
+  accountType: '', bankContact: '',
+  // 06
+  w9Attached: false,
+  // 07
+  authorizedRepName: '', authorizedRepTitle: '',
+};
 
 export default function CustomerCreditApplication() {
-  const [formData, setFormData] = useState({
-    companyName: '', contactName: '', email: '', phone: '',
-    address: '', city: '', state: '', zip: '',
-    businessType: '', yearsInBusiness: '', taxId: '',
-    creditAmount: '', paymentTerms: '', message: ''
-  });
+  const [formData, setFormData] = useState(INIT);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
+    const { name, value, type, checked } = e.target;
+    setFormData(prev => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
     if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }));
   };
 
-  const handlePhoneChange = (e) => {
+  const handlePhone = (name) => (e) => {
     const raw = e.target.value.replace(/\D/g, '');
-    const formatted = raw.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
-    setFormData(prev => ({ ...prev, phone: formatted }));
-    if (errors.phone) setErrors(prev => ({ ...prev, phone: '' }));
+    const fmt = raw.replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+    setFormData(prev => ({ ...prev, [name]: fmt }));
+  };
+
+  const handleRef = (i, field) => (e) => {
+    const refs = formData.references.map((r, idx) =>
+      idx === i ? { ...r, [field]: e.target.value } : r
+    );
+    setFormData(prev => ({ ...prev, references: refs }));
   };
 
   const validate = () => {
-    const newErrors = {};
-    if (!formData.companyName.trim()) newErrors.companyName = 'Company name is required.';
-    if (!formData.contactName.trim()) newErrors.contactName = 'Contact name is required.';
-    if (!formData.email.trim()) newErrors.email = 'Email is required.';
-    else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = 'Enter a valid email.';
-    if (!formData.phone.trim()) newErrors.phone = 'Phone number is required.';
-    return newErrors;
+    const e = {};
+    if (!formData.companyName.trim()) e.companyName = 'Legal company name is required.';
+    if (!formData.primaryContact.trim()) e.primaryContact = 'Primary contact is required.';
+    if (!formData.companyEmail.trim()) e.companyEmail = 'Company email is required.';
+    else if (!/\S+@\S+\.\S+/.test(formData.companyEmail)) e.companyEmail = 'Enter a valid email.';
+    return e;
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const newErrors = validate();
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      return;
-    }
+    if (Object.keys(newErrors).length > 0) { setErrors(newErrors); return; }
     setIsSubmitting(true);
     try {
       await axios.post('https://tbs-server.onrender.com/customer-credit-application', formData);
-      toast.success('Application submitted successfully! Check your email for confirmation.');
-      setFormData({
-        companyName: '', contactName: '', email: '', phone: '',
-        address: '', city: '', state: '', zip: '',
-        businessType: '', yearsInBusiness: '', taxId: '',
-        creditAmount: '', paymentTerms: '', message: ''
-      });
+      toast.success('Application submitted! Check your email for confirmation.');
+      setFormData(INIT);
       setErrors({});
     } catch {
-      toast.error('Submission failed. Please try again or call us at (706) 263-0175.');
+      toast.error('Submission failed. Please try again or call (706) 263-0175.');
     } finally {
       setIsSubmitting(false);
     }
@@ -91,61 +104,41 @@ export default function CustomerCreditApplication() {
               <div className="cca-pdf-icon">📄</div>
               <h2 className="cca-pdf-title">Download PDF Application</h2>
               <p className="cca-pdf-text">
-                Download our official New Customer &amp; Credit Application PDF, fill it out, and return it to us by email or in person.
+                Download our official New Customer &amp; Credit Application PDF, fill it out, and return it with a signed IRS Form W-9.
               </p>
-              <a
-                href="/TBS_New_Customer_Application.pdf"
-                download="TBS_New_Customer_Application.pdf"
-                className="cca-download-btn"
-              >
+              <a href="/TBS_New_Customer_Application.pdf" download="TBS_New_Customer_Application.pdf" className="cca-download-btn">
                 ⬇ Download PDF Application
               </a>
               <p className="cca-pdf-return">
                 Return completed forms to:{' '}
-                <a href="mailto:trafficandbarriersolutions.ap@gmail.com">
-                  trafficandbarriersolutions.ap@gmail.com
-                </a>
+                <a href="mailto:trafficandbarriersolutions.ap@gmail.com">trafficandbarriersolutions.ap@gmail.com</a>
               </p>
             </div>
           </div>
 
-          <div className="cca-divider">
-            <span>— OR FILL OUT ONLINE —</span>
-          </div>
+          <div className="cca-divider"><span>— OR FILL OUT ONLINE —</span></div>
 
           <form className="cca-form" onSubmit={handleSubmit} noValidate>
             <h2 className="cca-form-title">Online Application Form</h2>
-            <p className="cca-form-note">Fields marked with * are required. A confirmation email will be sent to you upon submission.</p>
+            <p className="cca-form-note">Fields marked * are required. A confirmation email will be sent upon submission.</p>
 
-            <div className="cca-section-label">Company Information</div>
-
-            <div className="cca-field">
-              <label>Company Name *</label>
-              <input name="companyName" type="text" placeholder="Enter company name" value={formData.companyName} onChange={handleChange} />
-              {errors.companyName && <span className="cca-error">{errors.companyName}</span>}
-            </div>
+            {/* 01 Company Information */}
+            <div className="cca-section-label">01 — Company Information</div>
 
             <div className="cca-row">
               <div className="cca-field">
-                <label>Contact Name *</label>
-                <input name="contactName" type="text" placeholder="First & Last Name" value={formData.contactName} onChange={handleChange} />
-                {errors.contactName && <span className="cca-error">{errors.contactName}</span>}
+                <label>Legal Company Name *</label>
+                <input name="companyName" type="text" placeholder="Legal company name" value={formData.companyName} onChange={handleChange} />
+                {errors.companyName && <span className="cca-error">{errors.companyName}</span>}
               </div>
               <div className="cca-field">
-                <label>Phone Number *</label>
-                <input name="phone" type="text" placeholder="(706) 000-0000" value={formData.phone} onChange={handlePhoneChange} maxLength={14} />
-                {errors.phone && <span className="cca-error">{errors.phone}</span>}
+                <label>DBA (if applicable)</label>
+                <input name="dba" type="text" placeholder="Doing business as" value={formData.dba} onChange={handleChange} />
               </div>
             </div>
 
             <div className="cca-field">
-              <label>Email Address *</label>
-              <input name="email" type="email" placeholder="company@email.com" value={formData.email} onChange={handleChange} />
-              {errors.email && <span className="cca-error">{errors.email}</span>}
-            </div>
-
-            <div className="cca-field">
-              <label>Street Address</label>
+              <label>Billing Street Address</label>
               <input name="address" type="text" placeholder="123 Main St" value={formData.address} onChange={handleChange} />
             </div>
 
@@ -162,12 +155,45 @@ export default function CustomerCreditApplication() {
                 </select>
               </div>
               <div className="cca-field">
-                <label>Zip Code</label>
+                <label>ZIP</label>
                 <input name="zip" type="text" placeholder="30701" value={formData.zip} onChange={handleChange} maxLength={5} />
               </div>
             </div>
 
-            <div className="cca-section-label">Business Details</div>
+            <div className="cca-row">
+              <div className="cca-field">
+                <label>Main Phone</label>
+                <input name="mainPhone" type="text" placeholder="(706) 000-0000" value={formData.mainPhone} onChange={handlePhone('mainPhone')} maxLength={14} />
+              </div>
+              <div className="cca-field">
+                <label>Company Email *</label>
+                <input name="companyEmail" type="email" placeholder="company@email.com" value={formData.companyEmail} onChange={handleChange} />
+                {errors.companyEmail && <span className="cca-error">{errors.companyEmail}</span>}
+              </div>
+            </div>
+
+            <div className="cca-row">
+              <div className="cca-field">
+                <label>Primary Contact *</label>
+                <input name="primaryContact" type="text" placeholder="Full name" value={formData.primaryContact} onChange={handleChange} />
+                {errors.primaryContact && <span className="cca-error">{errors.primaryContact}</span>}
+              </div>
+              <div className="cca-field">
+                <label>Title</label>
+                <input name="primaryContactTitle" type="text" placeholder="e.g. Owner, Controller" value={formData.primaryContactTitle} onChange={handleChange} />
+              </div>
+            </div>
+
+            <div className="cca-row">
+              <div className="cca-field">
+                <label>Contact Phone</label>
+                <input name="primaryContactPhone" type="text" placeholder="(706) 000-0000" value={formData.primaryContactPhone} onChange={handlePhone('primaryContactPhone')} maxLength={14} />
+              </div>
+              <div className="cca-field">
+                <label>Contact Email</label>
+                <input name="primaryContactEmail" type="email" placeholder="contact@email.com" value={formData.primaryContactEmail} onChange={handleChange} />
+              </div>
+            </div>
 
             <div className="cca-row">
               <div className="cca-field">
@@ -180,36 +206,164 @@ export default function CustomerCreditApplication() {
               </div>
             </div>
 
-            <div className="cca-field">
-              <label>Federal Tax ID / EIN</label>
-              <input name="taxId" type="text" placeholder="XX-XXXXXXX" value={formData.taxId} onChange={handleChange} />
-            </div>
-
-            <div className="cca-section-label">Credit Request</div>
+            {/* 02 Accounts Payable */}
+            <div className="cca-section-label">02 — Accounts Payable</div>
 
             <div className="cca-row">
               <div className="cca-field">
-                <label>Requested Credit Amount</label>
-                <input name="creditAmount" type="text" placeholder="e.g. $5,000" value={formData.creditAmount} onChange={handleChange} />
+                <label>AP Contact Name</label>
+                <input name="apContactName" type="text" placeholder="Full name" value={formData.apContactName} onChange={handleChange} />
               </div>
               <div className="cca-field">
-                <label>Preferred Payment Terms</label>
-                <select name="paymentTerms" value={formData.paymentTerms} onChange={handleChange}>
-                  <option value="">Select Terms</option>
-                  {paymentTermsOptions.map(t => <option key={t} value={t}>{t}</option>)}
+                <label>Direct Phone</label>
+                <input name="apDirectPhone" type="text" placeholder="(706) 000-0000" value={formData.apDirectPhone} onChange={handlePhone('apDirectPhone')} maxLength={14} />
+              </div>
+            </div>
+
+            <div className="cca-row">
+              <div className="cca-field">
+                <label>Invoice Delivery Email</label>
+                <input name="invoiceEmail" type="email" placeholder="invoices@email.com" value={formData.invoiceEmail} onChange={handleChange} />
+              </div>
+              <div className="cca-field">
+                <label>Alternate Email</label>
+                <input name="alternateEmail" type="email" placeholder="alt@email.com" value={formData.alternateEmail} onChange={handleChange} />
+              </div>
+            </div>
+
+            <div className="cca-row">
+              <div className="cca-field">
+                <label>Purchase Order Required?</label>
+                <select name="poRequired" value={formData.poRequired} onChange={handleChange}>
+                  <option value="">Select</option>
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
                 </select>
+              </div>
+              <div className="cca-field">
+                <label>Requested Credit Limit (optional)</label>
+                <input name="creditLimit" type="text" placeholder="e.g. $10,000" value={formData.creditLimit} onChange={handleChange} />
               </div>
             </div>
 
             <div className="cca-field">
-              <label>Additional Notes / Message</label>
-              <textarea name="message" placeholder="Any additional information about your company or credit needs..." value={formData.message} onChange={handleChange} rows={4} />
+              <label>Special Billing Instructions / Portal Requirements</label>
+              <textarea name="billingInstructions" placeholder="Any special billing notes..." value={formData.billingInstructions} onChange={handleChange} rows={3} />
+            </div>
+
+            {/* 03 Trade Credit References */}
+            <div className="cca-section-label">03 — Trade Credit References</div>
+            <p className="cca-form-note" style={{ marginTop: 0 }}>Provide three suppliers or service providers with an established payment history.</p>
+
+            {formData.references.map((ref, i) => (
+              <div key={i} className="cca-ref-block">
+                <div className="cca-ref-label">Reference {i + 1}</div>
+                <div className="cca-row">
+                  <div className="cca-field">
+                    <label>Company Name</label>
+                    <input type="text" placeholder="Company name" value={ref.companyName} onChange={handleRef(i, 'companyName')} />
+                  </div>
+                  <div className="cca-field">
+                    <label>Contact Name</label>
+                    <input type="text" placeholder="Contact name" value={ref.contactName} onChange={handleRef(i, 'contactName')} />
+                  </div>
+                </div>
+                <div className="cca-row">
+                  <div className="cca-field">
+                    <label>Phone</label>
+                    <input type="text" placeholder="(706) 000-0000" value={ref.phone} onChange={handleRef(i, 'phone')} maxLength={14} />
+                  </div>
+                  <div className="cca-field">
+                    <label>Email</label>
+                    <input type="email" placeholder="ref@email.com" value={ref.email} onChange={handleRef(i, 'email')} />
+                  </div>
+                </div>
+              </div>
+            ))}
+
+            {/* 04 Preferred Payment Method */}
+            <div className="cca-section-label">04 — Preferred Payment Method</div>
+            <div className="cca-radio-group">
+              {['Check', 'Card', 'ACH'].map(m => (
+                <label key={m} className="cca-radio-label">
+                  <input type="radio" name="paymentMethod" value={m} checked={formData.paymentMethod === m} onChange={handleChange} />
+                  {m === 'Card' ? 'Credit / Debit Card' : m === 'ACH' ? 'ACH / Direct Deposit' : m}
+                </label>
+              ))}
+            </div>
+            {formData.paymentMethod === 'Card' && (
+              <p className="cca-info-note">For card payments, TBS will send you a secure payment link. Do not provide card numbers on this form.</p>
+            )}
+
+            {/* 05 ACH Banking Information */}
+            {formData.paymentMethod === 'ACH' && (
+              <>
+                <div className="cca-section-label">05 — ACH Banking Information</div>
+                <p className="cca-info-note">Submit banking details through an agreed secure channel. This does not authorize withdrawals — a separate ACH authorization is required.</p>
+                <div className="cca-row">
+                  <div className="cca-field">
+                    <label>Bank Name</label>
+                    <input name="bankName" type="text" placeholder="Bank name" value={formData.bankName} onChange={handleChange} />
+                  </div>
+                  <div className="cca-field">
+                    <label>Account Holder Name</label>
+                    <input name="accountHolderName" type="text" placeholder="Name on account" value={formData.accountHolderName} onChange={handleChange} />
+                  </div>
+                </div>
+                <div className="cca-row">
+                  <div className="cca-field">
+                    <label>ABA Routing Number</label>
+                    <input name="abaRouting" type="text" placeholder="9-digit routing number" value={formData.abaRouting} onChange={handleChange} maxLength={9} />
+                  </div>
+                  <div className="cca-field">
+                    <label>Account Number</label>
+                    <input name="accountNumber" type="text" placeholder="Account number" value={formData.accountNumber} onChange={handleChange} />
+                  </div>
+                </div>
+                <div className="cca-row">
+                  <div className="cca-field">
+                    <label>Account Type</label>
+                    <select name="accountType" value={formData.accountType} onChange={handleChange}>
+                      <option value="">Select</option>
+                      <option value="Checking">Checking</option>
+                      <option value="Savings">Savings</option>
+                    </select>
+                  </div>
+                  <div className="cca-field">
+                    <label>Bank Contact / Phone (optional)</label>
+                    <input name="bankContact" type="text" placeholder="Contact name or phone" value={formData.bankContact} onChange={handleChange} />
+                  </div>
+                </div>
+              </>
+            )}
+
+            {/* 06 Documentation */}
+            <div className="cca-section-label">06 — Required Documentation</div>
+            <label className="cca-checkbox-label">
+              <input type="checkbox" name="w9Attached" checked={formData.w9Attached} onChange={handleChange} />
+              Completed and signed IRS Form W-9 will be submitted separately
+            </label>
+
+            {/* 07 Agreement */}
+            <div className="cca-section-label">07 — Authorized Representative</div>
+            <p className="cca-form-note" style={{ marginTop: 0 }}>
+              By submitting, you certify the information is accurate, authorize TBS to contact the listed trade references, and confirm you are authorized to accept these payment terms on behalf of the company.
+            </p>
+            <div className="cca-row">
+              <div className="cca-field">
+                <label>Printed Name</label>
+                <input name="authorizedRepName" type="text" placeholder="Full legal name" value={formData.authorizedRepName} onChange={handleChange} />
+              </div>
+              <div className="cca-field">
+                <label>Title</label>
+                <input name="authorizedRepTitle" type="text" placeholder="e.g. Owner, CFO" value={formData.authorizedRepTitle} onChange={handleChange} />
+              </div>
             </div>
 
             <button type="submit" className="cca-submit-btn" disabled={isSubmitting}>
-              {isSubmitting ? (
-                <span className="cca-spinner-wrap"><span className="cca-spinner" /> Submitting...</span>
-              ) : 'Submit Application'}
+              {isSubmitting
+                ? <span className="cca-spinner-wrap"><span className="cca-spinner" /> Submitting...</span>
+                : 'Submit Application'}
             </button>
           </form>
         </div>
