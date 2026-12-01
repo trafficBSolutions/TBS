@@ -61,6 +61,23 @@ export default function Home() {
             <a href="/hydrovac-services" className="schedule-btn storm-home-btn">Request Storm/Hydrovac Services</a>
           </div>
         </section>
+        <section className="section-new-customer">
+          <div className="new-customer-container">
+            <div className="new-customer-icon">🏢</div>
+            <h2 className="new-customer-title">New Customer &amp; Credit Application</h2>
+            <p className="new-customer-text">
+              Ready to start traffic control with TBS? Download our New Customer &amp; Credit Application PDF or fill out the online form to get started. Our team will review your application and reach out promptly.
+            </p>
+            <div className="new-customer-actions">
+              <a href="/TBS_New_Customer_Application.pdf" download="TBS_New_Customer_Application.pdf" className="new-customer-btn new-customer-btn--pdf">
+                ⬇ Download PDF Application
+              </a>
+              <a href="/customer-credit-application" className="new-customer-btn new-customer-btn--online">
+                📝 Apply Online
+              </a>
+            </div>
+          </div>
+        </section>
         <section className="section-featured">
           <div className="map-contain-home">
             <h1 className="schedule-title">Need to Schedule a Job?</h1>
