@@ -1,0 +1,330 @@
+.cca-main {
+  min-height: 80vh;
+  background: #f5f5f5;
+}
+
+.cca-hero {
+  background: #1a1a1a;
+  padding: 60px 20px 40px;
+  text-align: center;
+  border-bottom: 4px solid rgb(236, 77, 7);
+}
+
+.cca-hero-title {
+  font-size: 3.2rem;
+  color: rgb(236, 77, 7);
+  font-family: "Arial Black", Gadget, sans-serif;
+  margin-bottom: 0.5rem;
+}
+
+.cca-hero-sub {
+  font-size: 1.6rem;
+  color: #ccc;
+  font-family: Arial, sans-serif;
+}
+
+.cca-content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+/* PDF Section */
+.cca-pdf-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.cca-pdf-card {
+  background: #fff;
+  border: 2px solid rgb(236, 77, 7);
+  border-radius: 12px;
+  padding: 30px 40px;
+  text-align: center;
+  max-width: 560px;
+  width: 100%;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.cca-pdf-icon {
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+.cca-pdf-title {
+  font-size: 2rem;
+  color: #1a1a1a;
+  font-family: "Arial Black", Gadget, sans-serif;
+  margin-bottom: 10px;
+}
+
+.cca-pdf-text {
+  font-size: 1.4rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.cca-download-btn {
+  display: inline-block;
+  background: rgb(236, 77, 7);
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  padding: 14px 32px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s;
+  font-family: Arial, sans-serif;
+}
+
+.cca-download-btn:hover {
+  background: #d35400;
+}
+
+.cca-pdf-return {
+  margin-top: 14px;
+  font-size: 1.2rem;
+  color: #777;
+  font-family: Arial, sans-serif;
+}
+
+.cca-pdf-return a {
+  color: rgb(236, 77, 7);
+  text-decoration: none;
+}
+
+.cca-pdf-return a:hover {
+  text-decoration: underline;
+}
+
+/* Divider */
+.cca-divider {
+  text-align: center;
+  margin: 30px 0;
+  font-size: 1.4rem;
+  color: #999;
+  font-family: Arial, sans-serif;
+  letter-spacing: 1px;
+}
+
+/* Form */
+.cca-form {
+  background: #fff;
+  border-radius: 12px;
+  padding: 36px 40px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.cca-form-title {
+  font-size: 2.2rem;
+  color: #1a1a1a;
+  font-family: "Arial Black", Gadget, sans-serif;
+  margin-bottom: 6px;
+}
+
+.cca-form-note {
+  font-size: 1.3rem;
+  color: #777;
+  margin-bottom: 24px;
+  font-family: Arial, sans-serif;
+}
+
+.cca-section-label {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: rgb(236, 77, 7);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid rgb(236, 77, 7);
+  padding-bottom: 6px;
+  margin: 24px 0 16px;
+  font-family: Arial, sans-serif;
+}
+
+.cca-field {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cca-field label {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+  font-family: Arial, sans-serif;
+}
+
+.cca-field input,
+.cca-field select,
+.cca-field textarea {
+  font-size: 1.4rem;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: Arial, sans-serif;
+  transition: border-color 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cca-field input:focus,
+.cca-field select:focus,
+.cca-field textarea:focus {
+  outline: none;
+  border-color: rgb(236, 77, 7);
+}
+
+.cca-field textarea {
+  resize: vertical;
+}
+
+.cca-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.cca-row--3 {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+
+.cca-error {
+  color: #e74c3c;
+  font-size: 1.2rem;
+  margin-top: 4px;
+  font-family: Arial, sans-serif;
+}
+
+.cca-submit-btn {
+  display: block;
+  width: 100%;
+  background: rgb(236, 77, 7);
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 28px;
+  font-family: Arial, sans-serif;
+  transition: background 0.3s;
+}
+
+.cca-submit-btn:hover:not(:disabled) {
+  background: #d35400;
+}
+
+.cca-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.cca-spinner-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cca-spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: cca-spin 0.7s linear infinite;
+}
+
+@keyframes cca-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media screen and (max-width: 640px) {
+  .cca-hero-title { font-size: 2.2rem; }
+  .cca-form { padding: 24px 16px; }
+  .cca-row, .cca-row--3 { grid-template-columns: 1fr; }
+  .cca-pdf-card { padding: 20px 16px; }
+  .cca-download-btn { font-size: 1.4rem; padding: 12px 20px; }
+}
+
+/* Trade reference blocks */
+.cca-ref-block {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  background: #fafafa;
+}
+
+.cca-ref-label {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #555;
+  margin-bottom: 12px;
+  font-family: Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Radio group */
+.cca-radio-group {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.cca-radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.4rem;
+  font-family: Arial, sans-serif;
+  color: #333;
+  cursor: pointer;
+}
+
+.cca-radio-label input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: rgb(236, 77, 7);
+  cursor: pointer;
+}
+
+/* Checkbox */
+.cca-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  font-family: Arial, sans-serif;
+  color: #333;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.cca-checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: rgb(236, 77, 7);
+  cursor: pointer;
+}
+
+/* Info note */
+.cca-info-note {
+  font-size: 1.3rem;
+  color: #666;
+  background: #fff8f5;
+  border-left: 3px solid rgb(236, 77, 7);
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+}
