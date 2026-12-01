@@ -40,6 +40,7 @@ const INIT = {
 
 export default function CustomerCreditApplication() {
   const [formData, setFormData] = useState(INIT);
+  const [w9File, setW9File] = useState(null);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -77,9 +78,18 @@ export default function CustomerCreditApplication() {
     if (Object.keys(newErrors).length > 0) { setErrors(newErrors); return; }
     setIsSubmitting(true);
     try {
-      await axios.post('https://tbs-server.onrender.com/customer-credit-application', formData);
+      const payload = new FormData();
+      Object.entries(formData).forEach(([key, val]) => {
+        if (key === 'references') payload.append(key, JSON.stringify(val));
+        else payload.append(key, val);
+      });
+      if (w9File) payload.append('w9', w9File);
+      await axios.post('https://tbs-server.onrender.com/customer-credit-application', payload, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
       toast.success('Application submitted! Check your email for confirmation.');
       setFormData(INIT);
+      setW9File(null);
       setErrors({});
     } catch {
       toast.error('Submission failed. Please try again or call (706) 263-0175.');
@@ -339,10 +349,19 @@ export default function CustomerCreditApplication() {
 
             {/* 06 Documentation */}
             <div className="cca-section-label">06 — Required Documentation</div>
-            <label className="cca-checkbox-label">
-              <input type="checkbox" name="w9Attached" checked={formData.w9Attached} onChange={handleChange} />
-              Completed and signed IRS Form W-9 will be submitted separately
-            </label>
+            <div className="cca-field">
+              <label>IRS Form W-9 <span style={{ fontWeight: 400, color: '#555' }}>(Optional — attach here or email separately)</span></label>
+              <input
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+                onChange={(e) => setW9File(e.target.files[0] || null)}
+              />
+              {w9File && <span style={{ fontSize: 13, color: '#17365D', marginTop: 4 }}>✔ {w9File.name}</span>}
+              <p className="cca-form-note" style={{ marginTop: 6 }}>
+                You may attach your signed W-9 above, or email it separately to{' '}
+                <a href="mailto:trafficandbarriersolutions.ap@gmail.com">trafficandbarriersolutions.ap@gmail.com</a>.
+              </p>
+            </div>
 
             {/* 07 Agreement */}
             <div className="cca-section-label">07 — Authorized Representative</div>
