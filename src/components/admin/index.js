@@ -7,7 +7,7 @@ export { default as AdminFooter } from './AdminFooter';
 export { default as LeaveRequestsSection } from './LeaveRequestsSection';
 export { default as PendingShopWoSection } from './PendingShopWoSection';
 
-// View components
+export { default as CustomerCreditApplicationsView } from './CustomerCreditApplicationsView';
 export { default as TasksView } from './TasksView';
 export { default as TrafficJobsView } from './TrafficJobsView';
 export { default as WorkOrdersView } from './WorkOrdersView';
