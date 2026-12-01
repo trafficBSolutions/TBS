@@ -1,50 +1,4 @@
-@font-face {
-  font-family: "Kairos W04 Extended Bold";
-  src: url("https://db.onlinewebfonts.com/t/719c54498fe1a1ad6c8102d0d9bdb292.eot");
-  src: url("https://db.onlinewebfonts.com/t/719c54498fe1a1ad6c8102d0d9bdb292.eot?#iefix")format("embedded-opentype"),
-  url("https://db.onlinewebfonts.com/t/719c54498fe1a1ad6c8102d0d9bdb292.woff2")format("woff2"),
-  url("https://db.onlinewebfonts.com/t/719c54498fe1a1ad6c8102d0d9bdb292.woff")format("woff"),
-  url("https://db.onlinewebfonts.com/t/719c54498fe1a1ad6c8102d0d9bdb292.ttf")format("truetype"),
-  url("https://db.onlinewebfonts.com/t/719c54498fe1a1ad6c8102d0d9bdb292.svg#Kairos W04 Extended Bold")format("svg");
-}
-
-@font-face {
-  font-family: "Kairos W01 Extended Medium";
-  src: url("https://db.onlinewebfonts.com/t/120dd7d3bdc7d3614c6bebe41d4d7911.eot");
-  src: url("https://db.onlinewebfonts.com/t/120dd7d3bdc7d3614c6bebe41d4d7911.eot?#iefix")format("embedded-opentype"),
-  url("https://db.onlinewebfonts.com/t/120dd7d3bdc7d3614c6bebe41d4d7911.woff2")format("woff2"),
-  url("https://db.onlinewebfonts.com/t/120dd7d3bdc7d3614c6bebe41d4d7911.woff")format("woff"),
-  url("https://db.onlinewebfonts.com/t/120dd7d3bdc7d3614c6bebe41d4d7911.ttf")format("truetype"),
-  url("https://db.onlinewebfonts.com/t/120dd7d3bdc7d3614c6bebe41d4d7911.svg#Kairos W01 Extended Medium")format("svg");
-}
-
-@font-face {
-  font-family: "Moveo Sans W00 Regular";
-  src: url("https://db.onlinewebfonts.com/t/0bce49d73e94815c847c3100a1a9831d.eot");
-  src: url("https://db.onlinewebfonts.com/t/0bce49d73e94815c847c3100a1a9831d.eot?#iefix")format("embedded-opentype"),
-  url("https://db.onlinewebfonts.com/t/0bce49d73e94815c847c3100a1a9831d.woff2")format("woff2"),
-  url("https://db.onlinewebfonts.com/t/0bce49d73e94815c847c3100a1a9831d.woff")format("woff"),
-  url("https://db.onlinewebfonts.com/t/0bce49d73e94815c847c3100a1a9831d.ttf")format("truetype"),
-  url("https://db.onlinewebfonts.com/t/0bce49d73e94815c847c3100a1a9831d.svg#Moveo Sans W00 Regular")format("svg");
-}
-@font-face {
-  font-family: "Highway Gothic Narrow";
-  src: url("https://db.onlinewebfonts.com/t/f1d461b4bad8f8aac1730a9e629e702d.eot");
-  src: url("https://db.onlinewebfonts.com/t/f1d461b4bad8f8aac1730a9e629e702d.eot?#iefix")format("embedded-opentype"),
-  url("https://db.onlinewebfonts.com/t/f1d461b4bad8f8aac1730a9e629e702d.woff2")format("woff2"),
-  url("https://db.onlinewebfonts.com/t/f1d461b4bad8f8aac1730a9e629e702d.woff")format("woff"),
-  url("https://db.onlinewebfonts.com/t/f1d461b4bad8f8aac1730a9e629e702d.ttf")format("truetype"),
-  url("https://db.onlinewebfonts.com/t/f1d461b4bad8f8aac1730a9e629e702d.svg#Highway Gothic Narrow")format("svg");
-}
-@font-face {
-  font-family: "Moveo Sans W00 Bold";
-  src: url("https://db.onlinewebfonts.com/t/82baa4951eee7df05175ada4cb171e35.eot");
-  src: url("https://db.onlinewebfonts.com/t/82baa4951eee7df05175ada4cb171e35.eot?#iefix")format("embedded-opentype"),
-  url("https://db.onlinewebfonts.com/t/82baa4951eee7df05175ada4cb171e35.woff2")format("woff2"),
-  url("https://db.onlinewebfonts.com/t/82baa4951eee7df05175ada4cb171e35.woff")format("woff"),
-  url("https://db.onlinewebfonts.com/t/82baa4951eee7df05175ada4cb171e35.ttf")format("truetype"),
-  url("https://db.onlinewebfonts.com/t/82baa4951eee7df05175ada4cb171e35.svg#Moveo Sans W00 Bold")format("svg");
-}
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Barlow:wght@400;700&family=Barlow+Condensed:wght@400;700&display=swap');
 
 /* Common styles for all devices */
 * {
@@ -219,7 +173,7 @@ body {
   color: #070707;
   letter-spacing: -0.5px;
   text-align: center;
-  font-family: "Moveo Sans W00 Bold";
+  font-family: "Barlow";
 }
 .now-hiring-text {
   font-size: 1.5rem;
@@ -249,7 +203,7 @@ body {
 }
  .contact-materialX {
     font-size: 2.7rem;
-    font-family: "Moveo Sans W00 Bold";
+    font-family: "Barlow";
     margin: 1rem;
  }
  .web-icon-svg {
@@ -308,7 +262,7 @@ body {
   font-size: 4rem;
   color: #ffffff;
   text-shadow: 3px 3px 0 #000000;
-  font-family: "Kairos W04 Extended Bold";
+  font-family: "Oswald";
 }
 .heading-secondary {
   font-size: 3.2rem;
@@ -388,12 +342,12 @@ body {
 }
 .veteran-description {
   font-size: 60px;
-  font-family: "Kairos W04 Extended Bold";
+  font-family: "Oswald";
   text-align: center;
 }
 .veteran-logo-text {
   font-size: 30px;
-  font-family: "Moveo Sans W00 Regular";
+  font-family: "Barlow";
   text-align: center;
 }
 .veteran-logo {
@@ -427,7 +381,7 @@ body {
 }
 /* Reset styles for larger screens */
   .tbs-name {
-    font-family: "Kairos W04 Extended Bold";
+    font-family: "Oswald";
     font-size: 8.2rem; /* Adjust font size as needed for smaller screens */
     color: #ddd;
     text-align: center;
@@ -454,14 +408,14 @@ body {
     margin-bottom: 10px;
     padding-bottom: 10px;
     text-align: center;
-    font-family: "Kairos W04 Extended Bold";
+    font-family: "Oswald";
   }
   .web-tbs {
     font-size: 60px;
     margin-bottom: 10px;
     padding-bottom: 10px;
     text-align: center;
-    font-family: "Kairos W04 Extended Bold";
+    font-family: "Oswald";
   }
   .workfor, .will-web {
     font-size: 40px;
@@ -480,7 +434,7 @@ body {
   display: block; /* Ensure it takes full width */
   width: fit-content; /* Adjusts width based on content */
   color: #fff;
-  font-family: "Kairos W04 Extended Bold";
+  font-family: "Oswald";
 }
 
 
@@ -492,7 +446,7 @@ body {
   display: block;
   text-align: center;
   color: #ddd;
-  font-family: "Kairos W04 Extended Bold";
+  font-family: "Oswald";
   font-size: 60px;
 }
 
@@ -600,7 +554,7 @@ body {
   font-size: 3.2rem;
   margin-bottom: 1.5rem;
   color: #000;
-  font-family: "Moveo Sans W00 Bold";
+  font-family: "Barlow";
 }
 
 .sales-promo-text {
@@ -637,7 +591,7 @@ body {
   font-size: 2.2rem;
   margin-top: 1.8rem;
   color: #cf711f;
-  font-family: "Moveo Sans W00 Bold";
+  font-family: "Barlow";
 }
 
 .sales-promo-email {
@@ -910,7 +864,7 @@ body {
 .plan-established,
 .control-job-established {
   font-size: 8rem;
-  font-family: "Moveo Sans W00 Bold";
+  font-family: "Barlow";
   font-weight: 600;
   color: #cf711f;
   text-align: center;
@@ -1492,7 +1446,7 @@ body {
 .bollard-home-title {
   font-size: 3.2rem;
   color: rgb(236, 77, 7);
-  font-family: "Moveo Sans W00 Bold";
+  font-family: "Barlow";
   margin-bottom: 1rem;
 }
 .bollard-home-text {
@@ -1598,7 +1552,7 @@ body {
 .storm-home-title {
   font-size: 3.2rem;
   color: rgb(236, 77, 7);
-  font-family: "Moveo Sans W00 Bold";
+  font-family: "Barlow";
   margin-bottom: 1rem;
 }
 .storm-home-text {
@@ -1710,7 +1664,7 @@ body {
 .new-customer-title {
   font-size: 3.4rem;
   color: #fff;
-  font-family: "Moveo Sans W00 Bold";
+  font-family: "Barlow";
   margin-bottom: 1.2rem;
   line-height: 1.2;
   letter-spacing: -0.5px;
