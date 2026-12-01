@@ -160,6 +160,7 @@ const [hydrovacWoSaving, setHydrovacWoSaving] = useState(false);
 const [hydrovacWoSaveMsg, setHydrovacWoSaveMsg] = useState('');
 const [creditApps, setCreditApps] = useState([]);
 const [creditAppsDate, setCreditAppsDate] = useState(new Date());
+const [showCreditApps, setShowCreditApps] = useState(false);
 const [leaveRequests, setLeaveRequests] = useState([]);
 const [leavePage, setLeavePage] = useState(0);
 const [pendingShopWos, setPendingShopWos] = useState([]);
@@ -1157,9 +1158,7 @@ useEffect(() => {
       <button className={`btn ${viewMode === 'hydrovacwo' ? 'active' : ''}`} onClick={() => { setViewMode('hydrovacwo'); fetchMonthlyHydrovacWo(hydrovacWoDate); fetchHydrovacWoForDay(hydrovacWoDate); }}>Hydrovac WOs</button>
       <button className={`btn ${viewMode === 'complaints' ? 'active' : ''}`} onClick={() => setViewMode('complaints')}>Complaints</button>
       <button className={`btn ${viewMode === 'tasks' ? 'active' : ''}`} onClick={() => setViewMode('tasks')}>Tasks</button>
-      {new Set(['tbsolutions1995@gmail.com','tbsolutions9@gmail.com','trafficandbarriersolutions.ap@gmail.com','tbsolutions1999@gmail.com']).has(JSON.parse(localStorage.getItem('adminUser') || '{}').email) && (
-        <button className={`btn ${viewMode === 'creditapps' ? 'active' : ''}`} onClick={() => { setViewMode('creditapps'); fetchCreditApps(); }}>Credit Applications</button>
-      )}
+
       {salaryAdminEmails.has(JSON.parse(localStorage.getItem('adminUser') || '{}').email) && (
         <button className={`btn ${viewMode === 'timeclock' ? 'active' : ''}`} onClick={async () => {
           setViewMode('timeclock');
@@ -1924,12 +1923,6 @@ selected={
       ))}
       {hydrovacWoList.length === 0 && <p>No hydrovac work orders on this day.</p>}
     </div>
-  </>
-)}
-{viewMode === 'creditapps' && (
-  <>
-    <h3>New Customer & Credit Applications ({creditApps.length})</h3>
-    <CustomerCreditApplicationsView appsList={creditApps} />
   </>
 )}
 {viewMode === 'tasks' && (
@@ -2760,6 +2753,26 @@ selected={
   </div>
     </div>
   </section>
+
+  {new Set(['tbsolutions1995@gmail.com','tbsolutions9@gmail.com','trafficandbarriersolutions.ap@gmail.com','tbsolutions1999@gmail.com']).has(JSON.parse(localStorage.getItem('adminUser') || '{}').email) && (
+  <section className="admin-tool-section">
+    <h2 className="zone-tools-title">New Customer Applications</h2>
+    <div className="tools-grid">
+      <div className="tool-card tool-card--wide">
+        <h3>📋 Credit Applications</h3>
+        <p>View all submitted New Customer & Credit Applications</p>
+        <button className="btn view-cancelled-btn" onClick={() => { fetchCreditApps(); setShowCreditApps(prev => !prev); }}>
+          {showCreditApps ? 'Hide' : `View (${creditApps.length})`}
+        </button>
+        {showCreditApps && (
+          <div style={{ marginTop: '1rem' }}>
+            <CustomerCreditApplicationsView appsList={creditApps} />
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+  )}
 
   <section className="admin-tool-section">
     <h2 className="zone-tools-title">Billing & Invoicing</h2>
