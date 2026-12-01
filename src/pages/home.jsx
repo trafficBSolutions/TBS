@@ -63,14 +63,16 @@ export default function Home() {
         </section>
         <section className="section-new-customer">
           <div className="new-customer-container">
+            <span className="new-customer-eyebrow">New Account Setup</span>
             <div className="new-customer-icon">🏢</div>
-            <h2 className="new-customer-title">New Customer &amp; Credit Application</h2>
+            <h2 className="new-customer-title">New Customer &amp; <span>Credit Application</span></h2>
+            <div className="new-customer-divider"></div>
             <p className="new-customer-text">
-              Ready to start traffic control with TBS? Download our New Customer &amp; Credit Application PDF or fill out the online form to get started. Our team will review your application and reach out promptly.
+              Ready to work with TBS? Download our New Customer &amp; Credit Application PDF or fill out the online form to get started. Our team will review your application and reach out promptly.
             </p>
             <div className="new-customer-actions">
               <a href="/TBS_New_Customer_Application.pdf" download="TBS_New_Customer_Application.pdf" className="new-customer-btn new-customer-btn--pdf">
-                ⬇ Download PDF Application
+                ⬇ Download PDF
               </a>
               <a href="/customer-credit-application" className="new-customer-btn new-customer-btn--online">
                 📝 Apply Online
