@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import ReCAPTCHA from 'react-google-recaptcha';
 import axios from 'axios';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -43,6 +44,7 @@ export default function CustomerCreditApplication() {
   const [w9File, setW9File] = useState(null);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const recaptchaRef = useRef(null);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -76,9 +78,15 @@ export default function CustomerCreditApplication() {
     e.preventDefault();
     const newErrors = validate();
     if (Object.keys(newErrors).length > 0) { setErrors(newErrors); return; }
+    const recaptchaToken = recaptchaRef.current?.getValue();
+    if (!recaptchaToken) {
+      setErrors(prev => ({ ...prev, recaptcha: 'Please complete the reCAPTCHA.' }));
+      return;
+    }
     setIsSubmitting(true);
     try {
       const payload = new FormData();
+      payload.append('recaptchaToken', recaptchaToken);
       Object.entries(formData).forEach(([key, val]) => {
         if (key === 'references') payload.append(key, JSON.stringify(val));
         else payload.append(key, val);
@@ -91,8 +99,11 @@ export default function CustomerCreditApplication() {
       setFormData(INIT);
       setW9File(null);
       setErrors({});
-    } catch {
-      toast.error('Submission failed. Please try again or call (706) 263-0175.');
+      recaptchaRef.current?.reset();
+    } catch (err) {
+      const msg = err.response?.data?.error;
+      toast.error(msg === 'reCAPTCHA verification failed.' ? msg : 'Submission failed. Please try again or call (706) 263-0175.');
+      recaptchaRef.current?.reset();
     } finally {
       setIsSubmitting(false);
     }
@@ -377,6 +388,15 @@ export default function CustomerCreditApplication() {
                 <label>Title</label>
                 <input name="authorizedRepTitle" type="text" placeholder="e.g. Owner, CFO" value={formData.authorizedRepTitle} onChange={handleChange} />
               </div>
+            </div>
+
+            <div style={{ margin: '16px 0 4px' }}>
+              <ReCAPTCHA
+                ref={recaptchaRef}
+                sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
+                onChange={() => setErrors(prev => ({ ...prev, recaptcha: '' }))}
+              />
+              {errors.recaptcha && <span className="cca-error">{errors.recaptcha}</span>}
             </div>
 
             <button type="submit" className="cca-submit-btn" disabled={isSubmitting}>
