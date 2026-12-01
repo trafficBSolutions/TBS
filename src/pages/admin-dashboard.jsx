@@ -1157,7 +1157,7 @@ useEffect(() => {
       <button className={`btn ${viewMode === 'hydrovacwo' ? 'active' : ''}`} onClick={() => { setViewMode('hydrovacwo'); fetchMonthlyHydrovacWo(hydrovacWoDate); fetchHydrovacWoForDay(hydrovacWoDate); }}>Hydrovac WOs</button>
       <button className={`btn ${viewMode === 'complaints' ? 'active' : ''}`} onClick={() => setViewMode('complaints')}>Complaints</button>
       <button className={`btn ${viewMode === 'tasks' ? 'active' : ''}`} onClick={() => setViewMode('tasks')}>Tasks</button>
-      {JSON.parse(localStorage.getItem('adminUser') || '{}').email === 'trafficandbarriersolutions.ap@gmail.com' && (
+      {new Set(['tbsolutions1995@gmail.com','tbsolutions9@gmail.com','trafficandbarriersolutions.ap@gmail.com','tbsolutions1999@gmail.com']).has(JSON.parse(localStorage.getItem('adminUser') || '{}').email) && (
         <button className={`btn ${viewMode === 'creditapps' ? 'active' : ''}`} onClick={() => { setViewMode('creditapps'); fetchCreditApps(); }}>Credit Applications</button>
       )}
       {salaryAdminEmails.has(JSON.parse(localStorage.getItem('adminUser') || '{}').email) && (
