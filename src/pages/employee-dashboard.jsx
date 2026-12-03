@@ -39,7 +39,7 @@ const EmployeeDashboard = () => {
   const [scheduleMap, setScheduleMap] = useState({});
   const todayStandbySetRef = useRef(new Set()); // employeeIds who completed a Standby punch today
   const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-  const [isOnline, setIsOnline] = useState(navigator.onLine);
+  const [onShopNetwork, setOnShopNetwork] = useState(null);
   const [pendingCount, setPendingCount] = useState(() => JSON.parse(localStorage.getItem('tbs_punch_queue') || '[]').length);
   const [showHandbook, setShowHandbook] = useState(false);
   const [handbookPersonName, setHandbookPersonName] = useState('');
@@ -67,21 +67,30 @@ const EmployeeDashboard = () => {
   };
 
   useEffect(() => {
-    axios.get('/timeclock/check-ip').then(res => {
-      setIpAllowed(res.data.allowed);
-      if (res.data.allowed) setDetectedLocation(res.data.location || 'North GA');
-      else checkGpsLocation();
-    }).catch(() => { setIpAllowed(true); setDetectedLocation('North GA'); });
+    const checkShopNetwork = async () => {
+      try {
+        await axios.get('/timeclock/network-check');
+        setOnShopNetwork(true);
+        setIpAllowed(true);
+        setDetectedLocation('North GA');
+      } catch (err) {
+        setOnShopNetwork(false);
+        if (err.response?.status === 403) {
+          setIpAllowed(false);
+          checkGpsLocation();
+        } else {
+          setIpAllowed(true);
+          setDetectedLocation('North GA');
+        }
+      }
+    };
+    checkShopNetwork();
     fetchEmployees();
     fetchClockedIn();
     fetchTodaySchedule();
     syncOfflinePunches();
-    const interval = setInterval(() => { fetchClockedIn(); syncOfflinePunches(); }, 30000);
-    const handleOnline = () => { setIsOnline(true); syncOfflinePunches().then(fetchClockedIn); };
-    const handleOffline = () => setIsOnline(false);
-    window.addEventListener('online', handleOnline);
-    window.addEventListener('offline', handleOffline);
-    return () => { clearInterval(interval); window.removeEventListener('online', handleOnline); window.removeEventListener('offline', handleOffline); };
+    const interval = setInterval(() => { fetchClockedIn(); syncOfflinePunches(); checkShopNetwork(); }, 30000);
+    return () => { clearInterval(interval); };
   }, []);
 
   const toMinutes = (t) => { if (!t) return 0; const [h, m] = t.split(':').map(Number); return h * 60 + m; };
@@ -326,10 +335,14 @@ const EmployeeDashboard = () => {
         {/* Time Clock */}
         <div className="time-clock-section" style={{background:'#1a1a2e',padding:'1.5rem',borderRadius:'12px',marginBottom:'1.5rem',textAlign:'center'}}>
           <h2 style={{color:'#fff',marginBottom:'0.75rem'}}>⏰ Time Clock</h2>
-          <div style={{display:'flex',gap:'0.75rem',justifyContent:'center',marginBottom:'0.5rem'}}>
-            <span style={{fontSize:'0.9rem',color: isOnline ? '#4CAF50' : '#ff9800',fontWeight:'bold'}}>
-              {isOnline ? '🟢 Online' : '🟠 Offline Mode'}
-            </span>
+          <div style={{display:'flex',gap:'0.75rem',justifyContent:'center',marginBottom:'0.5rem',flexWrap:'wrap'}}>
+            {onShopNetwork === null ? (
+              <span style={{fontSize:'0.9rem',color:'#aaa',fontWeight:'bold'}}>⏳ Checking network...</span>
+            ) : onShopNetwork ? (
+              <span style={{fontSize:'0.9rem',color:'#4CAF50',fontWeight:'bold'}}>🏢 Connected to TBS Shop</span>
+            ) : (
+              <span style={{fontSize:'0.9rem',color:'#f44336',fontWeight:'bold'}}>⚠️ Not on TBS Shop WiFi</span>
+            )}
             {pendingCount > 0 && <span style={{fontSize:'0.9rem',color:'#ff9800',fontWeight:'bold'}}>⏳ {pendingCount} punch{pendingCount > 1 ? 'es' : ''} pending sync</span>}
           </div>
 
