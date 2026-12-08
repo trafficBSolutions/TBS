@@ -749,6 +749,18 @@ const EmployeeDashboard = () => {
               <p className="text-gray-600">Read and acknowledge the employee handbook</p>
             </div>
           </Link>
+          <a
+            href="https://tbs-server.onrender.com/api/employee-handbook/download"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-links"
+          >
+            <div className="text-center">
+              <div className="work-order-icon">⬇️</div>
+              <h2 className="work-order-title">Download Handbook PDF</h2>
+              <p className="text-gray-600">View or download the employee handbook as a PDF</p>
+            </div>
+          </a>
 
           <Link 
             to="/employee-dashboard/shop-work-order"
