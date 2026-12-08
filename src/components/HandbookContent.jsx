@@ -8,7 +8,7 @@ const HandbookContent = () => (
       <li>Welcome &amp; Company Overview</li>
       <li>Employment Policies</li>
       <li>Work Hours, Attendance &amp; Conduct</li>
-      <li>Safety &amp; Traffic Control Operations</li>
+      <li>Safety &amp; Traffic Control Operations (incl. Flagger Position Safety Protocol)</li>
       <li>Compensation &amp; Benefits</li>
       <li>Discipline &amp; Separation</li>
       <li>Acknowledgment</li>
@@ -106,6 +106,14 @@ const HandbookContent = () => (
     <p>This includes, but is not limited to, violations related to speeding, parking, red-light cameras, and the use of toll roads or toll lanes without an authorized transponder or proper payment method. Any costs incurred by the company as a result of such violations may be charged back to the employee or deducted from wages where permitted by applicable law.</p>
     <p>Failure to comply with this policy may result in disciplinary action, up to and including termination.</p>
 
+    <h5>Flagger Position Safety Protocol</h5>
+    <p>Flaggers are responsible for maintaining continuous traffic control at their assigned post for the duration of the job. The following rules apply at all times:</p>
+    <ul style={{ paddingLeft: '1.5rem' }}>
+      <li><strong>Flaggers must remain at their assigned position for the entire duration of the job.</strong> Leaving a post unattended while the job is active is strictly prohibited and may result in disciplinary action, up to and including termination.</li>
+      <li><strong>Emergency or bathroom breaks:</strong> If a situation arises that requires a flagger to temporarily leave their post (e.g., bathroom break or personal emergency), the flagger must immediately notify a TBS supervisor or a representative of the company TBS is working for, so that a qualified relief person can be sent to cover the position before the flagger steps away. The post must never be left unattended.</li>
+      <li><strong>Company vehicle use:</strong> Flaggers are not authorized to operate a company vehicle unless they are listed on the approved TBS driving list. Operating a company vehicle without being on the driving list is a violation of company policy and may result in disciplinary action, up to and including termination.</li>
+    </ul>
+
     <h5>Incident Reporting</h5>
     <p>All accidents, injuries, or near-misses must be reported immediately and documented within 24 hours.</p>
 
@@ -155,7 +163,7 @@ const HandbookContent = () => (
         <li>See and hear hazards and instructions sufficiently, with lawful aids or accommodations if needed, and communicate promptly by voice, hand signal, or radio.</li>
         <li>Follow supervisor instructions, approved traffic-control plans, Company procedures, work-zone boundaries, and emergency directions.</li>
         <li>Remain attentive and make timely safety decisions without distraction, impairment, or conduct that could endanger me, coworkers, motorists, or the public.</li>
-        <li>Drive a Company vehicle only when separately authorized and while maintaining all required licenses and qualifications.</li>
+        <li>Drive a Company vehicle only when separately authorized, listed on the approved TBS driving list, and while maintaining all required licenses and qualifications. Flaggers not on the driving list are not permitted to operate any company vehicle.</li>
         <li>Not to be under the influence of any drug/alcohol related substances while performing work or 72 hours of start of job.</li>
       </ol>
 
