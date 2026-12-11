@@ -136,18 +136,30 @@ export default function HydrovacServices() {
           </div>
         </section>
 
+        <section className="hydrovac-before-after-section">
+          <h2 className="hydrovac-before-after-title">Before & After</h2>
+          <div className="hydrovac-before-after-grid">
+            <div className="hydrovac-before-after-card">
+              <span className="hydrovac-ba-label">Before</span>
+              <img src={images['../assets/hydrovac/Hydrovac Before.jpg'].default} alt="Hydrovac Before" className="hydrovac-ba-img" />
+            </div>
+            <div className="hydrovac-before-after-card">
+              <span className="hydrovac-ba-label after">After</span>
+              <img src={images['../assets/hydrovac/Hydrovac After.jpg'].default} alt="Hydrovac After" className="hydrovac-ba-img" />
+            </div>
+          </div>
+        </section>
+
         <section className="hydrovac-video-section">
           <h2 className="hydrovac-video-title">See Hydrovac in Action</h2>
-          <video
-            className="hydrovac-video"
-            autoPlay
-            loop
-            muted
-            playsInline
-            controls
-          >
-            <source src={images['../assets/videos/hydrovac2.MOV'].default} type="video/mp4" />
-          </video>
+          <div className="hydrovac-video-grid">
+            <video className="hydrovac-video" loop muted playsInline controls>
+              <source src={images['../assets/hydrovac/hydrovac video.mp4'].default} type="video/mp4" />
+            </video>
+            <video className="hydrovac-video" loop muted playsInline controls>
+              <source src={images['../assets/hydrovac/Hydrovac Video 2.mp4'].default} type="video/mp4" />
+            </video>
+          </div>
         </section>
 
         <section className="hydrovac-form-section">
