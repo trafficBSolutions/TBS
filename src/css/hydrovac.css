@@ -54,6 +54,58 @@
   font-family: Arial, Helvetica, sans-serif;
   line-height: 1.5;
 }
+.hydrovac-before-after-section {
+  background-color: #1a1a1a;
+  padding: 40px 20px;
+  text-align: center;
+}
+.hydrovac-before-after-title {
+  font-size: 4rem;
+  color: #fff;
+  font-family: "Moveo Sans W00 Bold";
+  margin-bottom: 24px;
+}
+.hydrovac-before-after-grid {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.hydrovac-before-after-card {
+  position: relative;
+  display: inline-block;
+}
+.hydrovac-ba-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background-color: #b83d00;
+  color: #fff;
+  font-family: "Moveo Sans W00 Bold";
+  font-size: 1.6rem;
+  padding: 4px 12px;
+  border-radius: 4px;
+  z-index: 1;
+}
+.hydrovac-ba-label.after {
+  background-color: rgb(236, 77, 7);
+}
+.hydrovac-ba-img {
+  max-width: 560px;
+  width: 100%;
+  border: 6px solid rgb(236, 77, 7);
+  border-radius: 8px;
+  display: block;
+}
+.hydrovac-video-grid {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.hydrovac-video-grid .hydrovac-video {
+  max-width: 560px;
+}
 .hydrovac-video-section {
   background-color: #1a1a1a;
   padding: 40px 20px;
