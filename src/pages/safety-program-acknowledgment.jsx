@@ -61,6 +61,7 @@ const SafetyProgramAcknowledgment = () => {
     safetyChecks: Object.fromEntries(SECTIONS.map(s => [s.num, false])),
     anyResponse: '',
   });
+  const [meetingEmployees, setMeetingEmployees] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState('');
   const navigate = useNavigate();
@@ -69,15 +70,23 @@ const SafetyProgramAcknowledgment = () => {
   const sigCanvas = useRef();
 
   useEffect(() => {
-    if (fromKiosk) {
-      const pending = JSON.parse(localStorage.getItem('tbs_kiosk_clockout_pending') || 'null');
-      if (pending?.employeeName) {
-        const parts = pending.employeeName.trim().split(' ');
-        const first = parts[0] || '';
-        const last = parts.slice(1).join(' ') || '';
-        setFormData(prev => ({ ...prev, firstName: first, lastName: last }));
-      }
-    }
+    // Fetch who is currently clocked in as Meeting
+    fetch('https://tbs-server.onrender.com/timeclock/status')
+      .then(r => r.json())
+      .then(data => {
+        const meeting = (Array.isArray(data) ? data : []).filter(r => r.purpose === 'Meeting');
+        setMeetingEmployees(meeting);
+
+        // If coming from kiosk, auto-select the pending employee
+        if (fromKiosk) {
+          const pending = JSON.parse(localStorage.getItem('tbs_kiosk_clockout_pending') || 'null');
+          if (pending?.employeeName) {
+            const parts = pending.employeeName.trim().split(' ');
+            setFormData(prev => ({ ...prev, firstName: parts[0] || '', lastName: parts.slice(1).join(' ') || '' }));
+          }
+        }
+      })
+      .catch(() => {});
   }, [fromKiosk]);
 
   const toggleCheck = (num, val) =>
@@ -438,25 +447,24 @@ const SafetyProgramAcknowledgment = () => {
             <h2 className="control-app-box">Employee Signature</h2>
 
             <div className="company-input">
-              <label className="first-control-label-name">First Name</label>
-              <input
-                type="text"
-                value={formData.firstName}
-                onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                readOnly={fromKiosk && !!formData.firstName}
+              <label className="first-control-label-name">Select Your Name</label>
+              <select
+                value={`${formData.firstName} ${formData.lastName}`.trim()}
+                onChange={(e) => {
+                  const parts = e.target.value.trim().split(' ');
+                  setFormData(prev => ({ ...prev, firstName: parts[0] || '', lastName: parts.slice(1).join(' ') || '' }));
+                }}
+                disabled={fromKiosk && !!(formData.firstName)}
                 style={{ width: '100%', padding: '12px', fontSize: '1.2rem', borderRadius: '5px', border: '1px solid #ccc', background: fromKiosk && formData.firstName ? '#f5f5f5' : '#fff' }}
-              />
-            </div>
-
-            <div className="emailphone-control-input">
-              <label className="first-control-label-name">Last Name</label>
-              <input
-                type="text"
-                value={formData.lastName}
-                onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                readOnly={fromKiosk && !!formData.lastName}
-                style={{ width: '100%', padding: '12px', fontSize: '1.2rem', borderRadius: '5px', border: '1px solid #ccc', background: fromKiosk && formData.lastName ? '#f5f5f5' : '#fff' }}
-              />
+              >
+                <option value="">-- Select your name --</option>
+                {meetingEmployees.map((r, i) => (
+                  <option key={i} value={r.employeeName}>{r.employeeName}</option>
+                ))}
+              </select>
+              {meetingEmployees.length === 0 && (
+                <p style={{ color: '#856404', fontSize: '0.9rem', marginTop: '6px' }}>⚠️ No employees are currently clocked in as Meeting.</p>
+              )}
             </div>
 
             <div className="address-controler-container">
