@@ -2275,16 +2275,18 @@ selected={
         <input type="date" value={addLineDate} onChange={(e) => setAddLineDate(e.target.value)} style={{padding:'0.4rem',borderRadius:'6px',border:'1px solid #ccc'}} />
         <select value={addLinePurpose} onChange={(e) => setAddLinePurpose(e.target.value)} style={{padding:'0.4rem',borderRadius:'6px',border:'1px solid #ccc'}}>
           <option value="">-- Job Purpose --</option>
-          <option value="2 Man Crew">2 Man Crew</option>
-          <option value="3 Man Crew">3 Man Crew</option>
-          <option value="4 Man Crew">4 Man Crew</option>
-          <option value="Arrow Board/Message Board Job">Arrow Board/Message Board Job</option>
-          <option value="Emergency Job">Emergency Job</option>
-          <option value="Weekend Work">Weekend Work</option>
-          <option value="Shop Work">Shop Work</option>
-          <option value="Hydrovac">Hydrovac</option>
-          <option value="Delivery">Delivery</option>
-          <option value="standby">Standby</option>
+                    <option value="2 Man Crew">2 Man Crew</option>
+                    <option value="3 Man Crew">3 Man Crew</option>
+                    <option value="4 Man Crew">4 Man Crew</option>
+                    <option value="Arrow Board/Message Board Job">Arrow Board/Message Board Job</option>
+                    <option value="Delivery">Delivery</option>
+                    <option value="Meeting">Meeting</option>
+                    <option value="Emergency Job">Emergency Job</option>
+                    <option value="Weekend Work">Weekend Work</option>
+                    <option value="Shop Work">Shop Work</option>
+                    <option value="Standby">Standby</option>
+                    <option value="Drive Time">Drive Time</option>
+                    <option value="Hydrovac">Hydrovac</option>
         </select>
         <div style={{display:'flex',gap:'0.4rem',alignItems:'center'}}>
           <label style={{fontSize:'0.8rem'}}>In:</label>
@@ -2613,10 +2615,17 @@ selected={
                 <select value={adminPunchPurpose} onChange={(e) => setAdminPunchPurpose(e.target.value)} style={{padding:'4px',borderRadius:'4px',fontSize:'12px',border:'1px solid #ccc'}}>
                   <option value="">-- Purpose --</option>
                   <option value="2 Man Crew">2 Man Crew</option>
-                  <option value="Arrow Board/Message Board Job">Arrow Board/Message Board Job</option>
-                  <option value="Emergency Job">Emergency Job</option>
-                  <option value="Weekend Work">Weekend Work</option>
-                  <option value="Shop Work">Shop Work</option>
+                    <option value="3 Man Crew">3 Man Crew</option>
+                    <option value="4 Man Crew">4 Man Crew</option>
+                    <option value="Arrow Board/Message Board Job">Arrow Board/Message Board Job</option>
+                    <option value="Delivery">Delivery</option>
+                    <option value="Meeting">Meeting</option>
+                    <option value="Emergency Job">Emergency Job</option>
+                    <option value="Weekend Work">Weekend Work</option>
+                    <option value="Shop Work">Shop Work</option>
+                    <option value="Standby">Standby</option>
+                    <option value="Drive Time">Drive Time</option>
+                    <option value="Hydrovac">Hydrovac</option>
                 </select>
               )}
               {!isPinRestricted && (
