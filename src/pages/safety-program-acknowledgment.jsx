@@ -124,7 +124,24 @@ const SafetyProgramAcknowledgment = () => {
       });
 
       if (response.ok) {
-        setMessage('Safety program acknowledgment submitted successfully!');
+        setMessage('✅ Acknowledgment submitted! Clocking you out...');
+
+        // Complete the pending clock-out
+        const pending = JSON.parse(localStorage.getItem('tbs_kiosk_clockout_pending') || 'null');
+        if (pending?.pin) {
+          try {
+            await fetch('https://tbs-server.onrender.com/timeclock/punch', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ pin: pending.pin }),
+            });
+            localStorage.removeItem('tbs_kiosk_clockout_pending');
+            setMessage('✅ Signed and clocked out successfully!');
+          } catch {
+            setMessage('✅ Form submitted. Please return to the dashboard to clock out.');
+          }
+        }
+
         setTimeout(() => navigate('/employee-dashboard'), 2500);
       } else {
         setMessage('Submission failed. Please try again.');
