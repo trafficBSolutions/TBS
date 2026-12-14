@@ -816,6 +816,17 @@ const EmployeeDashboard = () => {
               <p className="text-gray-600">Complete a job site safety inspection</p>
             </div>
           </Link>
+
+          <Link 
+            to="/employee-dashboard/safety-program-acknowledgment"
+            className="btn-links"
+          >
+            <div className="text-center">
+              <div className="work-order-icon">🦺</div>
+              <h2 className="work-order-title">Safety Program – 2027</h2>
+              <p className="text-gray-600">Read and sign the TBS Safety & Risk Management Program</p>
+            </div>
+          </Link>
         </div>
 </div>
         <div className="ta-images-emp-section">
