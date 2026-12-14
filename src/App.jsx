@@ -4,7 +4,7 @@ import DirtRockWorkOrder from './pages/dirt-rock-work-order';
 import HydrovacInvoicing from './pages/billing/hydrovac-invoicing';
 import TcInvoicing from './pages/billing/tc-invoicing';
 import EmployeeAssignment from './pages/employee-assignment';
-import { JobSiteInspection, HydrovacServices, About, EmployeeHandbook, Quote, ConfirmAdditionalFlagger, EmployeeDiscipline, Invoice, Work, ManageJobTest, CancelJobTest, ManageJob, CancelJob, AdminLog, AdminDashboard, Contact, Apply, Home, TrafficControl, TrafficPlan, Rentals, PPE, Signs, BollardsWheels, Error, TService, Product, TrafficControlTest, EmployeeDashboard, EmployeeComplaintForm, LeaveRequest, DirectDeposit, CustomerCreditApplication } from './pages';
+import { SafetyProgramAcknowledgment, JobSiteInspection, HydrovacServices, About, EmployeeHandbook, Quote, ConfirmAdditionalFlagger, EmployeeDiscipline, Invoice, Work, ManageJobTest, CancelJobTest, ManageJob, CancelJob, AdminLog, AdminDashboard, Contact, Apply, Home, TrafficControl, TrafficPlan, Rentals, PPE, Signs, BollardsWheels, Error, TService, Product, TrafficControlTest, EmployeeDashboard, EmployeeComplaintForm, LeaveRequest, DirectDeposit, CustomerCreditApplication } from './pages';
 import TCPDesigner from './pages/tcp-designer';
 import ShopWorkOrder from './pages/shop-work-order';
 import ShopWorkOrderStatus from './pages/shop-work-order-status';
@@ -165,6 +165,7 @@ function App() {
     <Route path="/employee-dashboard/employee-complaint-form" element={<RequireStaff><EmployeeComplaintForm /></RequireStaff>} />
     <Route path="/employee-dashboard/employee-handbook" element={<RequireStaff><EmployeeHandbook /></RequireStaff>} />
     <Route path="/employee-dashboard/job-site-inspection" element={<RequireStaff><JobSiteInspection /></RequireStaff>} />
+    <Route path="/employee-dashboard/safety-program-acknowledgment" element={<RequireStaff><SafetyProgramAcknowledgment /></RequireStaff>} />
     <Route path="/cancel-job/:id" element={<CancelJob />} />
     <Route path="/work-order/:id" element={<Work />} />
    <Route path="/manage-job/:id" element={<ManageJob />} />
