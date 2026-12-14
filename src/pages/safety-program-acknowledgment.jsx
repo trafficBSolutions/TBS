@@ -1,5 +1,5 @@
-import { useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useRef, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import SignatureCanvas from 'react-signature-canvas';
@@ -64,7 +64,21 @@ const SafetyProgramAcknowledgment = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
+  const fromKiosk = new URLSearchParams(location.search).get('from') === 'kiosk';
   const sigCanvas = useRef();
+
+  useEffect(() => {
+    if (fromKiosk) {
+      const pending = JSON.parse(localStorage.getItem('tbs_kiosk_clockout_pending') || 'null');
+      if (pending?.employeeName) {
+        const parts = pending.employeeName.trim().split(' ');
+        const first = parts[0] || '';
+        const last = parts.slice(1).join(' ') || '';
+        setFormData(prev => ({ ...prev, firstName: first, lastName: last }));
+      }
+    }
+  }, [fromKiosk]);
 
   const toggleCheck = (num, val) =>
     setFormData(prev => ({ ...prev, safetyChecks: { ...prev.safetyChecks, [num]: val } }));
@@ -120,6 +134,11 @@ const SafetyProgramAcknowledgment = () => {
         <div className="control-container">
 
           {/* Header */}
+          {fromKiosk && (
+            <div style={{ background: '#fff3cd', border: '1px solid #ffc107', borderRadius: '8px', padding: '14px 18px', marginBottom: '1rem' }}>
+              <p style={{ color: '#856404', fontWeight: 'bold', margin: 0 }}>⚠️ You must sign this form before you can clock out of your Meeting. After submitting, return to the dashboard to complete your clock-out.</p>
+            </div>
+          )}
           <section className="company-input">
             <h2 className="control-app-box">TBS Safety &amp; Risk Management Program – 2027</h2>
             <p className="traffic-description">
@@ -424,7 +443,8 @@ const SafetyProgramAcknowledgment = () => {
                 type="text"
                 value={formData.firstName}
                 onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                style={{ width: '100%', padding: '12px', fontSize: '1.2rem', borderRadius: '5px', border: '1px solid #ccc' }}
+                readOnly={fromKiosk && !!formData.firstName}
+                style={{ width: '100%', padding: '12px', fontSize: '1.2rem', borderRadius: '5px', border: '1px solid #ccc', background: fromKiosk && formData.firstName ? '#f5f5f5' : '#fff' }}
               />
             </div>
 
@@ -434,7 +454,8 @@ const SafetyProgramAcknowledgment = () => {
                 type="text"
                 value={formData.lastName}
                 onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                style={{ width: '100%', padding: '12px', fontSize: '1.2rem', borderRadius: '5px', border: '1px solid #ccc' }}
+                readOnly={fromKiosk && !!formData.lastName}
+                style={{ width: '100%', padding: '12px', fontSize: '1.2rem', borderRadius: '5px', border: '1px solid #ccc', background: fromKiosk && formData.lastName ? '#f5f5f5' : '#fff' }}
               />
             </div>
 
