@@ -8,6 +8,8 @@ import '../css/about.css';
 import '../css/header.css';
 import '../css/footer.css';
 
+const img = (key) => images[key]?.default ?? '';
+
 const SERVICES = [
   { icon: '🚦', title: 'Traffic Control', desc: 'Expert flagging, lane closures, and full traffic management for construction sites, events, and roadway projects.' },
   { icon: '📐', title: 'Traffic Control Plans', desc: 'MUTCD-compliant TCP design and permitting support for GDOT and local municipality projects across the Southeast.' },
@@ -33,7 +35,7 @@ const About = () => {
       {/* Hero Banner */}
       <div className="about-hero">
         <video className="about-hero__video" autoPlay loop muted playsInline>
-          <source src={images['../assets/videos/TBS Roadblock Video.mp4'].default} type="video/mp4" />
+          <source src={img('../assets/videos/TBS Roadblock Video.mp4')} type="video/mp4" />
         </video>
         <div className="about-hero__overlay" />
         <div className="about-hero__content">
@@ -74,7 +76,7 @@ const About = () => {
           </div>
           <div className="about-mission__logo-wrap">
             <img
-              src={images['../assets/tbs_companies/TBS New logo White.svg'].default}
+              src={img('../assets/tbs_companies/TBS New logo White.svg')}
               alt="TBS Logo"
               className="about-mission__logo"
             />
