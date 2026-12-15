@@ -8,7 +8,7 @@ const MapComponent = (props) => {
   const [geocoder, setGeocoder] = useState(null);
 
   // Business address to display on the map
-const businessAddress = "1995 Dews Pond Rd, Calhoun, GA 30701";
+const businessAddress = "723 N Wall St, Calhoun, GA 30701";
 
 
   // Function to load the Google Maps script
@@ -32,7 +32,7 @@ const businessAddress = "1995 Dews Pond Rd, Calhoun, GA 30701";
   const initMap = () => {
     if (mapContainerRef.current) {
       const googleMap = new window.google.maps.Map(mapContainerRef.current, {
-        center: { lat: 34.5061, lng: -84.9006 }, // Updated coordinates for 1995 Dews Pond Rd, Calhoun, GA
+        center: { lat: 34.511654, lng: -84.948131 },
         zoom: 15,
         styles: [
           {
@@ -64,7 +64,7 @@ const businessAddress = "1995 Dews Pond Rd, Calhoun, GA 30701";
       if (status === "OK") {
         const location = results[0].geometry.location;
         map.setCenter(location);
-        map.setZoom(15); // Adjust zoom level as needed
+        map.setZoom(15);
 
         const newMarker = new window.google.maps.Marker({
           position: location,
