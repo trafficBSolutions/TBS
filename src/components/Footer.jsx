@@ -1,61 +1,102 @@
 import React from 'react';
 import images from '../utils/tbsImages';
 
+const img = (key) => images[key]?.default ?? '';
+
 function Footer() {
   return (
     <>
       <footer className="footer">
-        <div className="site-footer__inner">
-          <img className="tbs-logo" alt="TBS logo" src={images["../assets/tbs_companies/TBS New logo White.svg"].default} />
-          <div className="footer-navigation-content">
-            <h2 className="footer-title">Navigation</h2>
-            <ul className="footer-navigate">
-              <li><a className="footer-nav-link" href="/about-us">About Us</a></li>
-              <li><a className="footer-nav-link" href="/traffic-control-services">Traffic Control Services</a></li>
-              <li><a className="footer-nav-link" href="/product-services">Product Services</a></li>
-              <li><a className="footer-nav-link" href="/hydrovac-services">Hydrovac Services</a></li>
-              <li><a className="footer-nav-link" href="/contact-us">Contact Us</a></li>
-              <li><a className="footer-nav-link" href="/applynow">Careers</a></li>
+        <div className="footer__inner">
+
+          {/* Col 1 — Brand */}
+          <div className="footer__brand">
+            <img
+              className="footer__logo"
+              alt="TBS logo"
+              src={img('../assets/tbs_companies/TBS New logo White.svg')}
+            />
+            <p className="footer__tagline">
+              Georgia's trusted traffic control &amp; barrier solutions provider.
+            </p>
+            <div className="footer__social">
+              <a href="https://www.facebook.com/tbssigns2022/" target="_blank" rel="noopener noreferrer" className="footer__social-link" aria-label="Facebook">
+                <img src={img('../assets/social media/facebook.png')} alt="Facebook" />
+              </a>
+              <a href="https://www.tiktok.com/@tbsmaterialworx?_t=8lf08Hc9T35&_r=1" target="_blank" rel="noopener noreferrer" className="footer__social-link" aria-label="TikTok">
+                <img src={img('../assets/social media/tiktok.png')} alt="TikTok" />
+              </a>
+              <a href="https://www.instagram.com/tbsmaterialworx?igsh=YzV4b3doaTExcjN4&utm_source=qr" target="_blank" rel="noopener noreferrer" className="footer__social-link" aria-label="Instagram">
+                <img src={img('../assets/social media/instagram.png')} alt="Instagram" />
+              </a>
+            </div>
+          </div>
+
+          {/* Col 2 — Services */}
+          <div className="footer__col">
+            <h3 className="footer__col-title">Services</h3>
+            <ul className="footer__links">
+              <li><a href="/traffic-control-services">Traffic Control Services</a></li>
+              <li><a href="/trafficcontrol">Schedule Traffic Control</a></li>
+              <li><a href="/trafficplanning">Traffic Control Plans</a></li>
+              <li><a href="/rentals">Equipment Rental &amp; Sales</a></li>
+              <li><a href="/product-services">Product Services</a></li>
+              <li><a href="/hydrovac-services">Hydrovac Services</a></li>
+              <li><a href="/bollardswheels">Bollards &amp; Wheel Stops</a></li>
+              <li><a href="/signs">Sign Manufacturing</a></li>
+              <li><a href="/ppe">PPE Sales</a></li>
             </ul>
           </div>
-          <div className="footer-contact">
-            <h2 className="footer-title">Contact</h2>
-            <p className="contact-info">
-              <a className="will-email" href="mailto: materialworx2@gmail.com">Email: materialworx2@gmail.com</a>
-              <a className="will-address" href="https://www.google.com/maps/place/Traffic+and+Barrier+Solutions,+LLC/@34.5117779,-84.9474798,123m/data=!3m1!1e3!4m6!3m5!1s0x482edab56d5b039b:0x94615ce25483ace6!8m2!3d34.511583!4d-84.9480585!16s%2Fg%2F11pl8d7p4t?entry=ttu&g_ep=EgoyMDI2MDMzMS4wIKXMDSoASAFQAw%3D%3D">
-                723 N Wall St, Calhoun, GA 30701
-              </a>
-            </p>
+
+          {/* Col 3 — Resources */}
+          <div className="footer__col">
+            <h3 className="footer__col-title">Resources</h3>
+            <ul className="footer__links">
+              <li><a href="/resources">Resources</a></li>
+              <li><a href="/vendor-invoice">Submit a Vendor Invoice</a></li>
+              <li><a href="/customer-credit-application">New Customer Application</a></li>
+              <li><a href="/about-us">About Us</a></li>
+              <li><a href="/contact-us">Contact Us</a></li>
+              <li><a href="/applynow">Careers</a></li>
+            </ul>
           </div>
-          <div className="social-icons">
-            <h2 className="footer-title">Follow Us</h2>
-            <a className="social-icon" href="https://www.facebook.com/tbssigns2022/" target="_blank" rel="noopener noreferrer">
-              <img className="facebook-img" src={images["../assets/social media/facebook.png"].default} alt="Facebook" />
-            </a>
-            <a className="social-icon" href="https://www.tiktok.com/@tbsmaterialworx?_t=8lf08Hc9T35&_r=1" target="_blank" rel="noopener noreferrer">
-              <img className="tiktok-img" src={images["../assets/social media/tiktok.png"].default} alt="TikTok" />
-            </a>
-            <a className="social-icon" href="https://www.instagram.com/tbsmaterialworx?igsh=YzV4b3doaTExcjN4&utm_source=qr" target="_blank" rel="noopener noreferrer">
-              <img className="insta-img" src={images["../assets/social media/instagram.png"].default} alt="Instagram" />
-            </a>
+
+          {/* Col 4 — Contact */}
+          <div className="footer__col">
+            <h3 className="footer__col-title">Contact</h3>
+            <ul className="footer__contact-list">
+              <li>
+                <span className="footer__contact-icon">📍</span>
+                <a
+                  href="https://www.google.com/maps/place/Traffic+and+Barrier+Solutions,+LLC/@34.5117779,-84.9474798,123m"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  723 N Wall St<br />Calhoun, GA 30701
+                </a>
+              </li>
+              <li>
+                <span className="footer__contact-icon">📧</span>
+                <a href="mailto:tbsolutions9@gmail.com">tbsolutions9@gmail.com</a>
+              </li>
+              <li>
+                <span className="footer__contact-icon">🌐</span>
+                <a href="https://www.material-worx.com" target="_blank" rel="noopener noreferrer">material-worx.com</a>
+              </li>
+            </ul>
+            <div className="footer__safety">
+              <p className="footer__safety-text">
+                <strong>Safety First:</strong> MUTCD &amp; GDOT compliant operations on every job site.
+              </p>
+            </div>
           </div>
-          <div className="statement-box">
-            <p className="statement">
-              <b className="safety-b">Safety Statement: </b>
-              At TBS, safety is our top priority. We are dedicated to ensuring the well-being of our employees, clients,
-              and the general public in every aspect of our operations. Through comprehensive safety training,
-              strict adherence to regulatory standards, and continuous improvement initiatives,
-              we strive to create a work environment where accidents and injuries are preventable.
-              Our commitment to safety extends beyond compliance—it's a fundamental value embedded in everything we do.
-              Together, we work tirelessly to promote a culture of safety,
-              accountability, and excellence, because when it comes to traffic control, there's no compromise on safety.
-            </p>
-          </div>
+
         </div>
       </footer>
-      <div className="footer-copyright">
-        <p className="footer-copy-p">&copy; {new Date().getFullYear()} Traffic & Barrier Solutions, LLC -
-          Website Created by <a className="footer-face" href="https://www.material-worx.com/portfolio" target="_blank" rel="noopener noreferrer">MX Systems</a> - All Rights Reserved.</p>
+
+      <div className="footer__bottom">
+        <p>&copy; {new Date().getFullYear()} Traffic &amp; Barrier Solutions, LLC &mdash; All Rights Reserved.</p>
+        <p>Website by <a href="https://www.material-worx.com/portfolio" target="_blank" rel="noopener noreferrer">MX Systems</a></p>
       </div>
     </>
   );
