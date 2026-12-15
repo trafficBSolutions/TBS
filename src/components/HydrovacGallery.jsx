@@ -16,6 +16,7 @@ const VIDEOS = [
   { src: img('../assets/hydrovac/Hydrovac Video 2.mp4'),  type: 'video/mp4',  label: 'Hydrovac in Action #2' },
   { src: img('../assets/hydrovac/Hydrovac Video 3.MOV'),  type: 'video/mp4',  label: 'Hydrovac in Action #3' },
   { src: img('../assets/hydrovac/Hydrovac Video 4.mov'),  type: 'video/mp4',  label: 'Hydrovac in Action #4' },
+  { src: img('../assets/hydrovac/Hydrovac Video 5.mp4'),  type: 'video/mp4',  label: 'Hydrovac in Action #5' },
 ];
 
 export default function HydrovacGallery() {
