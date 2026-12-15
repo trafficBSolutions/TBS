@@ -903,41 +903,120 @@ body {
   background-color: #dbdbdb;
   text-align: center;
 }
-.jobs-container {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 20px;
-  background-color: #ccc;
-  padding: 50px;
+/* Section Jobs — Stats */
+.section-jobs {
+  background: #111;
+  border-top: 1px solid #1e1e1e;
+  padding: 80px 24px;
 }
-
-.job-year-content, 
-.sign-content,
-.plan-content,
-.control-job-content {
+.jobs-eyebrow-row {
+  text-align: center;
+  margin-bottom: 52px;
+}
+.jobs-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(236, 77, 7);
+  margin-bottom: 12px;
+}
+.jobs-heading {
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 16px;
+  font-family: 'Barlow', Arial, sans-serif;
+}
+.jobs-heading-divider {
+  width: 52px;
+  height: 4px;
+  background: rgb(236, 77, 7);
+  border-radius: 2px;
+  margin: 0 auto;
+}
+.jobs-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto 56px;
+}
+.jobs-stat-card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-top: 4px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 36px 20px;
+  text-align: center;
   display: flex;
   flex-direction: column;
-  flex: 1;
+  gap: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.established-year, 
-.sign-established,
-.plan-established,
-.control-job-established {
-  font-size: 8rem;
-  font-family: "Barlow";
+.jobs-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+.jobs-stat-card--highlight {
+  border-top-color: rgb(236, 77, 7);
+}
+.jobs-stat-value {
+  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-weight: 900;
+  color: rgb(236, 77, 7);
+  font-family: 'Barlow', Arial, sans-serif;
+  line-height: 1;
+}
+.jobs-stat-label {
+  font-size: 0.85rem;
   font-weight: 600;
-  color: #cf711f;
-  text-align: center;
-  margin-bottom: 1.6rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
 }
-.established-year-text,
-.sign-established-text,
-.plan-established-text,
-.control-job-established-text {
-  font-size: 3rem;
-  line-height: 1.8;
+.jobs-mission {
+  max-width: 820px;
+  margin: 0 auto;
   text-align: center;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 36px 40px;
+}
+.jobs-mission-text {
+  font-size: 1rem;
+  color: #aaa;
+  line-height: 1.8;
+  margin: 0 0 24px;
+}
+.jobs-mission-link {
+  display: inline-block;
+  padding: 12px 28px;
+  background: rgb(236, 77, 7);
+  color: #fff;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.jobs-mission-link:hover {
+  opacity: 0.85;
+}
+.hero-dec {
+  display: none;
+}
+@media (max-width: 900px) {
+  .jobs-stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .section-jobs { padding: 52px 16px; }
+  .jobs-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .jobs-stat-card { padding: 24px 14px; }
+  .jobs-mission { padding: 24px 20px; }
 }
 .tbs-container {
   position: absolute;
@@ -1009,135 +1088,35 @@ body {
     font-size: 1.5rem;
     line-height: 1.3;
   }
-  .traffic-services h2, .man-services h2 {
-    font-size: 2.5rem;
-}
-.background-how, .background-how-man {
-  padding: 30px;
-}
-.traffic-services-description, .man-services-description {
-  font-size: 1.4rem;
-  margin-bottom: 10px;
-}
-.jobs-container {
-  padding: 10px;
-}
-.traffic-services li, .man-services li  {
-  font-size: 1.4rem;
-}
-.established-year, .sign-established, .plan-established, .control-job-established {
-  font-size: 4.6rem;
-  margin: 0 auto;
-}
-.established-year-text, .sign-established-text, .plan-established-text, .control-job-established-text {
-  font-size: 1.3rem;
-}
-.btn-traffic, .btn-product {
-  font-size: 2rem;
-}
-
-.map-h1, .photo-note {
-  font-size: 4rem;
-  padding: 10px;
-}
-.gallery {
-  max-width: 350px;
-  margin: 0 auto;
-}
-.gallery-item {
-  height: auto;
-}
-.map-contain-home {
-
-  margin: 0 auto;
-  height: auto;
-}
-.map-container-home {
-  height: 200px;
-}
+  .jobs-container { padding: 10px; }
+  .established-year, .sign-established, .plan-established, .control-job-established { font-size: 4.6rem; margin: 0 auto; }
+  .established-year-text, .sign-established-text, .plan-established-text, .control-job-established-text { font-size: 1.3rem; }
+  .map-h1, .photo-note { font-size: 4rem; padding: 10px; }
+  .gallery { max-width: 350px; margin: 0 auto; }
+  .gallery-item { height: auto; }
+  .map-contain-home { margin: 0 auto; height: auto; }
+  .map-container-home { height: 200px; }
 }
 @media screen and (max-width: 1200px) and (orientation: portrait) {
-  .schedule-title  {
-    font-size: 2.8rem;
-  }
-  .plan-title {
-    font-size: 2.8rem;
-  }
-  .flag-image {
-    max-width: 200px;
-  }
-  .plan-image {
-    max-width: 350px;
-  }
-  .schedule-text, .plan-h3 {
-    font-size: 1.5rem;
-  }
-  .schedule-btn, .plan-btn {
-    font-size: 1.5rem;
-    padding: 10px 20px;
-  }
-  .page-banner {
-    padding: 100px 0;
-  }
-  .page-banner__bg-vid-dash {
-    width: 100%;
-    height: auto;
-  }
-  .hero {
-    padding: 0;
-  }
-  .tbs-container img {
-    width: 100%;
-    max-width: 300px;
-  }
-  .heading-primary {
-    font-size: 2.5rem;
-  }
-  .hero-description {
-    font-size: 1.5rem;
-    line-height: 1.3;
-  }
-  .traffic-services h2, .man-services h2 {
-    font-size: 2.5rem;
-}
-.background-how, .background-how-man {
-  padding: 30px;
-}
-.traffic-services-description, .man-services-description {
-  font-size: 1.4rem;
-  margin-bottom: 10px;
-}
-.jobs-container {
-  padding: 10px;
-}
-.traffic-services li, .man-services li  {
-  font-size: 1.4rem;
-}
-.established-year, .sign-established, .plan-established, .control-job-established {
-  font-size: 4.6rem;
-  margin: 0 auto;
-}
-.established-year-text, .sign-established-text, .plan-established-text, .control-job-established-text {
-  font-size: 1.3rem;
-}
-.btn-traffic, .btn-product {
-  font-size: 2rem;
-}
-
-.map-h1, .photo-note {
-  font-size: 4rem;
-  padding: 10px;
-}
-.gallery {
-  max-width: 350px;
-  margin: 0 auto;
-}
-.gallery-item {
-  height: auto;
-}
-.map-container-home {
-  height: 300px;
-}
+  .schedule-title { font-size: 2.8rem; }
+  .plan-title { font-size: 2.8rem; }
+  .flag-image { max-width: 200px; }
+  .plan-image { max-width: 350px; }
+  .schedule-text, .plan-h3 { font-size: 1.5rem; }
+  .schedule-btn, .plan-btn { font-size: 1.5rem; padding: 10px 20px; }
+  .page-banner { padding: 100px 0; }
+  .page-banner__bg-vid-dash { width: 100%; height: auto; }
+  .hero { padding: 0; }
+  .tbs-container img { width: 100%; max-width: 300px; }
+  .heading-primary { font-size: 2.5rem; }
+  .hero-description { font-size: 1.5rem; line-height: 1.3; }
+  .jobs-container { padding: 10px; }
+  .established-year, .sign-established, .plan-established, .control-job-established { font-size: 4.6rem; margin: 0 auto; }
+  .established-year-text, .sign-established-text, .plan-established-text, .control-job-established-text { font-size: 1.3rem; }
+  .map-h1, .photo-note { font-size: 4rem; padding: 10px; }
+  .gallery { max-width: 350px; margin: 0 auto; }
+  .gallery-item { height: auto; }
+  .map-container-home { height: 300px; }
 }
 @media screen and (min-width: 320px) and (max-width: 640px) and (orientation: portrait) {
   .schedule-title, .plan-title {
@@ -1218,13 +1197,7 @@ body {
   padding: 10px;
 }
 .home-services {
-  display: block;
-}
-.traffic-services li, .man-services li  {
-  font-size: 1.2rem;
-}
-.traffic-services-content, .man-services-content {
-  margin-bottom: 2rem;
+  grid-template-columns: 1fr;
 }
 .established-year, .sign-established, .plan-established, .control-job-established {
   font-size: 2.2rem;
@@ -1234,8 +1207,8 @@ body {
   margin: 0 auto;
   text-align: center;
 }
-.btn-traffic, .btn-product {
-  font-size: 1.5rem;
+.traffic-services-content, .man-services-content {
+  grid-template-columns: 1fr;
 }
 .map-h1, .photo-note {
   font-size: 2.5rem;
