@@ -11,6 +11,7 @@ import { EditTCWorkOrderModal, EditShopWorkOrderModal, AdminNotesDisplay, HoursF
 import PrintCostCalculator from '../components/PrintCostCalculator';
 import { PrintCostTotal } from '../components/PrintCostCalculator';
 import { InvoiceStatsSection, CustomerCreditApplicationsView } from '../components/admin';
+import VendorInvoicesView from '../components/admin/VendorInvoicesView';
 const formatTime = (timeStr) => {
   if (!timeStr) return '';
   const [hours, minutes] = timeStr.split(':');
@@ -1158,6 +1159,9 @@ useEffect(() => {
       <button className={`btn ${viewMode === 'hydrovacwo' ? 'active' : ''}`} onClick={() => { setViewMode('hydrovacwo'); fetchMonthlyHydrovacWo(hydrovacWoDate); fetchHydrovacWoForDay(hydrovacWoDate); }}>Hydrovac WOs</button>
       <button className={`btn ${viewMode === 'complaints' ? 'active' : ''}`} onClick={() => setViewMode('complaints')}>Complaints</button>
       <button className={`btn ${viewMode === 'tasks' ? 'active' : ''}`} onClick={() => setViewMode('tasks')}>Tasks</button>
+      {allowedForInvoices && (
+        <button className={`btn ${viewMode === 'vendorinvoices' ? 'active' : ''}`} onClick={() => setViewMode('vendorinvoices')}>Vendor Invoices</button>
+      )}
 
       {salaryAdminEmails.has(JSON.parse(localStorage.getItem('adminUser') || '{}').email) && (
         <button className={`btn ${viewMode === 'timeclock' ? 'active' : ''}`} onClick={async () => {
@@ -1924,6 +1928,9 @@ selected={
       {hydrovacWoList.length === 0 && <p>No hydrovac work orders on this day.</p>}
     </div>
   </>
+)}
+{viewMode === 'vendorinvoices' && (
+  <VendorInvoicesView />
 )}
 {viewMode === 'tasks' && (
   <>
@@ -2805,6 +2812,13 @@ selected={
       <h3>🪧 Material WorX</h3>
       <p>Sign Shop Invoicing</p>
       <button className="invoice-btn" type="button" onClick={() => navigate('/admin-dashboard/quote')}>Open</button>
+    </div>
+  )}
+  {allowedForInvoices && (
+    <div className="tool-card">
+      <h3>📥 Vendor Invoices</h3>
+      <p>View invoices submitted by vendors</p>
+      <button className="invoice-btn" type="button" onClick={() => setViewMode('vendorinvoices')}>Open</button>
     </div>
   )}
     </div>
