@@ -2,7 +2,7 @@ import React from 'react';
 import '../css/home.css';
 import '../css/header.css';
 import '../css/footer.css';
-import HomePhotoGallery from '../components/homephotogal'; 
+import HydrovacGallery from '../components/HydrovacGallery';
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import images from '../utils/tbsImages';
@@ -225,11 +225,7 @@ export default function Home() {
                <a href="/applynow" className="careers-btn">CAREERS</a>
                </div>
                </section>
-               <div className="container-photos">
-            <div className="gallery-container">
-              <HomePhotoGallery /> {/* Render the photo gallery here */}
-            </div>
-          </div>
+          <HydrovacGallery />
         <section className="section-jobs">
           <div className="jobs-eyebrow-row">
             <span className="jobs-eyebrow">By the Numbers</span>
