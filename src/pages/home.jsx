@@ -80,6 +80,30 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <section className="section-vendor-invoice">
+          <div className="vendor-invoice-container">
+            <span className="vendor-invoice-eyebrow">Accounts Payable</span>
+            <div className="vendor-invoice-icon">🧾</div>
+            <h2 className="vendor-invoice-title">Submit a <span>Vendor Invoice</span></h2>
+            <div className="vendor-invoice-divider"></div>
+            <p className="vendor-invoice-text">
+              Are you a vendor or contractor billing Traffic &amp; Barrier Solutions? Submit your invoice online and download our billing information below.
+            </p>
+            <div className="vendor-invoice-actions">
+              <a
+                href="https://tbs-server.onrender.com/public/TBS%20New%20logo.svg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="vendor-invoice-btn vendor-invoice-btn--pdf"
+              >
+                ⬇ TBS Billing Info
+              </a>
+              <a href="/vendor-invoice" className="vendor-invoice-btn vendor-invoice-btn--submit">
+                📄 Submit Invoice
+              </a>
+            </div>
+          </div>
+        </section>
         <section className="section-featured">
           <div className="map-contain-home">
             <h1 className="schedule-title">Need to Schedule a Job?</h1>
