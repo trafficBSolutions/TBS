@@ -452,69 +452,130 @@ body {
 
 /* Hero section */
 .section-how {
-  color: #000;
-  background-color: #e67d228e;
-  text-align: center;
+  background: #0d0d0d;
+  padding: 80px 24px;
+  border-top: 1px solid #1e1e1e;
 }
-.background-how, .background-how-man {
+.home-services {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.home-services-header {
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto 48px;
+}
+.home-services-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(236, 77, 7);
+  margin: 0 0 12px;
+  display: block;
+}
+.home-services-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 16px;
+  font-family: 'Barlow', Arial, sans-serif;
+}
+.home-services-divider {
+  width: 52px;
+  height: 4px;
+  background: rgb(236, 77, 7);
+  border-radius: 2px;
+  margin: 0 auto;
+}
+.traffic-services,
+.man-services {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-top: 4px solid rgb(236, 77, 7);
+  border-radius: 12px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  padding: 50px;
-  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-  text-align: center;
 }
-.background-how {
-  background-color: rgba(128, 70, 20, 0.781); /* Adjust opacity as needed */
-}
+.background-how,
 .background-how-man {
-  background-color: rgba(0, 0, 0, 0.781); /* Adjust opacity as needed */
+  padding: 28px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.traffic-services h2,
+.man-services h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 12px;
+  font-family: 'Barlow', Arial, sans-serif;
+}
+.traffic-services-description,
+.man-services-description {
+  font-size: 0.95rem;
+  color: #aaa;
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+.traffic-services-content,
+.man-services-content {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+}
+.traffic-services li,
+.man-services li {
+  font-size: 0.88rem;
+  color: #ccc;
+  padding: 6px 0 6px 16px;
+  position: relative;
+  border-radius: 0;
+  margin: 0;
+  border-bottom: 1px solid #2a2a2a;
+}
+.traffic-services li::before,
+.man-services li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: rgb(236, 77, 7);
+  font-weight: 700;
+}
+.btn-traffic,
+.btn-product {
+  display: inline-block;
+  margin-top: auto;
+  padding: 12px 24px;
+  background: rgb(236, 77, 7);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  align-self: flex-start;
+  font-family: Arial, sans-serif;
+}
+.btn-traffic:hover,
+.btn-product:hover {
+  opacity: 0.85;
+  background: rgb(236, 77, 7);
 }
 .subheading {
   font-size: 5rem;
   text-transform: uppercase;
   margin-bottom: 20px;
-}
-.home-services {
-  display: flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  color: #ffffff;
-}
-.traffic-services {
-  background: url(../assets/flaggers/trafficset5.jpg) center center / cover no-repeat;
-}
-.traffic-services-description, .man-services-description {
-  font-size: 2rem;
-  margin-bottom: 10px;
-}
-.man-services {
-  background: url(../assets/flaggers/arrowboard.png) center center / cover no-repeat;
-}
-.traffic-services, .man-services {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  background-size: cover;
-  background-position: center;
-}
-.traffic-services h2, .man-services h2 {
-  font-size: 3rem;
-  margin-bottom: 10px;
-}
-.traffic-services li, .man-services li {
-  margin: 5px 0;
-  font-size: 1.7rem;
-  padding: 8px;
-  border-radius: 5px;
-}
-.btn-traffic, .btn-product {
-  margin: 0 auto;
-  display: flex;
-  font-size: 4rem;
-  max-width: 500px;
-}
-.traffic-services-content, .man-services-content {
-  margin-bottom: 4rem;
 }
 .section-hero {
   background-color: gray;
