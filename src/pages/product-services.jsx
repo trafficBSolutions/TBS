@@ -6,30 +6,32 @@ import images from '../utils/tbsImages';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 
+const img = (key) => images[key]?.default ?? '';
+
 const PRODUCTS = [
   {
-    img: images['../assets/bollards/Bollards and Wheels.jpg'].default,
+    img: img('../assets/bollards/Bollards and Wheels.jpg'),
     title: 'Bollards & Wheel Stops',
     desc: 'Steel, concrete, and decorative bollards plus rubber and concrete wheel stops — supply and professional installation for parking lots, storefronts, and perimeter security.',
     href: '/bollardswheels',
     cta: 'View Bollards & Wheel Stops',
   },
   {
-    img: images['../assets/road signs/Speed Limit 18x24 (1).svg'].default,
+    img: img('../assets/road signs/Speed Limit 18x24 (1).svg'),
     title: 'Traffic Sign Manufacturing',
     desc: 'Custom and standard MUTCD-compliant traffic signs — reflective sheeting on aluminum blanks with post installation available. City limits, street signs, warning signs, and more.',
     href: '/signs',
     cta: 'View Sign Manufacturing',
   },
   {
-    img: images['../assets/ppes/radians.jpg'].default,
+    img: img('../assets/ppes/radians.jpg'),
     title: 'PPE Sales',
     desc: 'High-visibility vests, hard hats, gloves, rain gear, and full safety apparel for crews and contractors. Competitive pricing on top brands.',
     href: '/ppe',
     cta: 'View PPE',
   },
   {
-    img: images['../assets/hydrovac/hydrovac sighting.png'].default,
+    img: img('../assets/hydrovac/Hydrovac Before.png'),
     title: 'Hydrovac Services',
     desc: 'Non-destructive hydrovac excavation for utility locating, potholing, slot trenching, debris removal, and pipe cleaning across the Southeast.',
     href: '/hydrovac-services',
@@ -46,7 +48,7 @@ const Product = () => {
       <div className="ps-hero">
         <img
           className="ps-hero__bg"
-          src={images['../assets/bollards/asphalt.jpg'].default}
+          src={img('../assets/bollards/asphalt.jpg')}
           alt="Product services"
         />
         <div className="ps-hero__overlay" />
