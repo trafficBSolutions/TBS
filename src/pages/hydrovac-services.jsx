@@ -6,7 +6,7 @@ import axios from 'axios';
 import ReCAPTCHA from 'react-google-recaptcha';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
-
+import HydrovacGallery from '../components/HydrovacGallery';
 import images from '../utils/tbsImages';
 
 const states = [
@@ -150,17 +150,7 @@ export default function HydrovacServices() {
           </div>
         </section>
 
-        <section className="hydrovac-video-section">
-          <h2 className="hydrovac-video-title">See Hydrovac in Action</h2>
-          <div className="hydrovac-video-grid">
-            <video className="hydrovac-video" loop muted playsInline controls>
-              <source src={images['../assets/hydrovac/hydrovac video.mp4'].default} type="video/mp4" />
-            </video>
-            <video className="hydrovac-video" loop muted playsInline controls>
-              <source src={images['../assets/hydrovac/Hydrovac Video 2.mp4'].default} type="video/mp4" />
-            </video>
-          </div>
-        </section>
+        <HydrovacGallery />
 
         <section className="hydrovac-form-section">
           <div className="hydrovac-form-container">
