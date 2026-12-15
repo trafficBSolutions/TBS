@@ -80,6 +80,21 @@ export default function Home() {
             </div>
           </div>
         </section>
+        
+        <section className="section-featured">
+          <div className="map-contain-home">
+            <h1 className="schedule-title">Need to Schedule a Job?</h1>
+            <img src={images['../assets/flaggers/Flagger SVG Symbol With Slow White.svg'].default} alt="Map" className="flag-image" />
+            <p className="schedule-text">Click here to schedule a job</p>
+            <a href="/trafficcontrol" className="schedule-btn">Schedule a Job</a>
+          </div>
+          <div className="plan-contain-home">
+            <h1 className="plan-title">Traffic Control Plans</h1>
+            <img src={images['../assets/flaggers/Traffic-Plan.svg'].default} alt="Map" className="plan-image" />
+            <h3 className="plan-h3">Need to Plan a Job?</h3>
+            <a href="/trafficplanning" className="plan-btn">Plan a Job</a>
+          </div>
+        </section>
         <section className="section-vendor-invoice">
           <div className="vendor-invoice-container">
             <span className="vendor-invoice-eyebrow">Accounts Payable</span>
@@ -102,20 +117,6 @@ export default function Home() {
                 📄 Submit Invoice
               </a>
             </div>
-          </div>
-        </section>
-        <section className="section-featured">
-          <div className="map-contain-home">
-            <h1 className="schedule-title">Need to Schedule a Job?</h1>
-            <img src={images['../assets/flaggers/Flagger SVG Symbol With Slow White.svg'].default} alt="Map" className="flag-image" />
-            <p className="schedule-text">Click here to schedule a job</p>
-            <a href="/trafficcontrol" className="schedule-btn">Schedule a Job</a>
-          </div>
-          <div className="plan-contain-home">
-            <h1 className="plan-title">Traffic Control Plans</h1>
-            <img src={images['../assets/flaggers/Traffic-Plan.svg'].default} alt="Map" className="plan-image" />
-            <h3 className="plan-h3">Need to Plan a Job?</h3>
-            <a href="/trafficplanning" className="plan-btn">Plan a Job</a>
           </div>
         </section>
         <div className="section-sales-web-row">
