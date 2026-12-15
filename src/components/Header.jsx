@@ -99,6 +99,14 @@ function Header({ activePage }) {
           </li>
           <li>{navLink('/contact-us', 'Contact Us')}</li>
           <li>{navLink('/applynow', 'Careers')}</li>
+          <li>
+            {navLink('/resources', 'Resources')}
+            <ul className="sub-nav-list">
+              <li>{navLink('/hydrovac-services', 'Hydrovac Services')}</li>
+              <li>{navLink('/vendor-invoice', 'Vendor Invoicing')}</li>
+              <li>{navLink('/applynow', 'New Customer Application')}</li>
+            </ul>
+          </li>
 
           <li className="admin-options">
             {isAdmin ? (
