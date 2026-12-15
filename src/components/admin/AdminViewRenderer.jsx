@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import VendorInvoicesView from './VendorInvoicesView';
 import TrafficJobsView from './TrafficJobsView';
 import WorkOrdersView from './WorkOrdersView';
 import QuotesView from './QuotesView';
@@ -138,6 +139,8 @@ const AdminViewRenderer = ({
           navigate={navigate}
         />
       );
+    case 'vendorinvoices':
+      return <VendorInvoicesView />;
     default:
       return null;
   }
