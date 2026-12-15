@@ -17,6 +17,8 @@ const INITIAL = {
   description: '',
 };
 
+const MAX_FILE_MB = 10;
+
 const ErrorText = ({ children }) =>
   children ? <div style={{ color: '#dc3545', fontSize: 13, marginTop: 4 }}>{children}</div> : null;
 
@@ -25,6 +27,7 @@ const VendorInvoicePage = () => {
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [invoiceFile, setInvoiceFile] = useState(null);
   const recaptchaRef = useRef(null);
   const widgetIdRef = useRef(null);
 
@@ -48,6 +51,21 @@ const VendorInvoicePage = () => {
   const update = (field, value) => {
     setForm((p) => ({ ...p, [field]: value }));
     setErrors((p) => ({ ...p, [field]: '' }));
+  };
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return setInvoiceFile(null);
+    if (file.type !== 'application/pdf') {
+      setErrors((p) => ({ ...p, invoiceFile: 'Only PDF files are accepted.' }));
+      return setInvoiceFile(null);
+    }
+    if (file.size > MAX_FILE_MB * 1024 * 1024) {
+      setErrors((p) => ({ ...p, invoiceFile: `File must be under ${MAX_FILE_MB}MB.` }));
+      return setInvoiceFile(null);
+    }
+    setErrors((p) => ({ ...p, invoiceFile: '' }));
+    setInvoiceFile(file);
   };
 
   const validate = () => {
@@ -77,7 +95,11 @@ const VendorInvoicePage = () => {
     setSubmitting(true);
     const loading = toast.loading('Submitting...');
     try {
-      await axios.post('/vendor-invoice/submit', { ...form, recaptchaToken });
+      const fd = new FormData();
+      Object.entries(form).forEach(([k, v]) => fd.append(k, v));
+      fd.append('recaptchaToken', recaptchaToken);
+      if (invoiceFile) fd.append('invoicePdf', invoiceFile);
+      await axios.post('/vendor-invoice/submit', fd, { headers: { 'Content-Type': 'multipart/form-data' } });
       toast.dismiss(loading);
       toast.success('Invoice submitted successfully!');
       setSubmitted(true);
@@ -99,24 +121,8 @@ const VendorInvoicePage = () => {
       <main style={{ maxWidth: 640, margin: '60px auto', padding: '0 20px 60px' }}>
         <h1 style={{ marginBottom: 6 }}>Submit a Vendor Invoice</h1>
         <p style={{ color: '#555', marginBottom: 24 }}>
-          Use this form to submit an invoice to Traffic &amp; Barrier Solutions, LLC. You can also download our billing information below.
+          Use this form to submit an invoice to Traffic &amp; Barrier Solutions, LLC.
         </p>
-
-        {/* TBS Billing Info PDF Download */}
-        <div style={{ background: '#fffbeb', border: '1px solid #f5d87e', borderRadius: 8, padding: 16, marginBottom: 28 }}>
-          <strong>📄 TBS Billing Information</strong>
-          <p style={{ margin: '6px 0 12px', fontSize: 14, color: '#555' }}>
-            Download our billing details (remit-to address, EIN, etc.) to include on your invoice.
-          </p>
-          <a
-            href="https://tbs-server.onrender.com/public/TBSPDF7.svg"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ display: 'inline-block', padding: '10px 20px', background: '#efad76', borderRadius: 6, fontWeight: 'bold', textDecoration: 'none', color: '#000', fontSize: 14 }}
-          >
-            Download TBS Billing Info (PDF)
-          </a>
-        </div>
 
         {submitted ? (
           <div style={{ padding: 24, background: '#f0fdf4', borderRadius: 8, border: '1px solid #86efac' }}>
@@ -176,6 +182,21 @@ const VendorInvoicePage = () => {
                 style={{ ...inputStyle, resize: 'vertical' }}
                 placeholder="Describe the services or goods being invoiced..."
               />
+            </label>
+
+            <label>
+              <span style={labelStyle}>Attach Invoice PDF</span>
+              <input
+                type="file"
+                accept="application/pdf"
+                onChange={handleFileChange}
+                style={{ ...inputStyle, padding: '6px 10px', cursor: 'pointer' }}
+              />
+              {invoiceFile && (
+                <div style={{ marginTop: 6, fontSize: 13, color: '#2d6a4f' }}>✅ {invoiceFile.name}</div>
+              )}
+              <ErrorText>{errors.invoiceFile}</ErrorText>
+              <div style={{ fontSize: 12, color: '#888', marginTop: 4 }}>PDF only, max {MAX_FILE_MB}MB</div>
             </label>
 
             {/* reCAPTCHA */}
