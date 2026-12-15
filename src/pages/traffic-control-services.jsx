@@ -6,23 +6,25 @@ import Header from '../components/Header';
 import Footer from '../components/Footer';
 import images from '../utils/tbsImages';
 
+const img = (key) => images[key]?.default ?? '';
+
 const SERVICES = [
   {
-    icon: images['../assets/flaggers/Flagger SVG Symbol With Stop.svg'].default,
+    icon: img('../assets/flaggers/Flagger SVG Symbol With Stop.svg'),
     title: 'Traffic Control',
     desc: 'Full-service flagging, lane closures, and on-site traffic management for construction zones, utility work, and special events.',
     href: '/trafficcontrol',
     cta: 'Schedule Traffic Control',
   },
   {
-    icon: images['../assets/flaggers/Traffic Plan.svg'].default,
+    icon: img('../assets/flaggers/Traffic Plan.svg'),
     title: 'Traffic Control Plans',
     desc: 'MUTCD-compliant TCP design and permitting support for GDOT and local municipality projects across Georgia and the Southeast.',
     href: '/trafficplanning',
     cta: 'Request a TCP',
   },
   {
-    icon: images['../assets/message and arrow boards/arrow board.jpg'].default,
+    icon: img('../assets/message and arrow boards/arrow board.jpg'),
     title: 'Equipment Rental & Sales',
     desc: 'Arrow boards, message boards, barrels, cones, barricades, and more — available for short-term rental or outright purchase.',
     href: '/rentals',
@@ -46,7 +48,7 @@ const TService = () => {
       <div className="tcs-hero">
         <img
           className="tcs-hero__bg"
-          src={images['../assets/flaggers/barrels.jpg'].default}
+          src={img('../assets/flaggers/barrels.jpg')}
           alt="Traffic control setup"
         />
         <div className="tcs-hero__overlay" />
@@ -90,7 +92,7 @@ const TService = () => {
           </div>
           <div className="tcs-intro__img-wrap">
             <img
-              src={images['../assets/flaggers/barrels.jpg'].default}
+              src={img('../assets/flaggers/barrels.jpg')}
               alt="Traffic control setup"
               className="tcs-intro__img"
             />
