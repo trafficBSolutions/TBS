@@ -231,54 +231,39 @@ export default function Home() {
             </div>
           </div>
         <section className="section-jobs">
-        <div className="jobs-container">
-          <div className="job-year-content">
-            <h1 className="established-year">
-              2019
-              </h1>
-              <h1 className="established-year-text">
-                Year Established
-                </h1>
+          <div className="jobs-eyebrow-row">
+            <span className="jobs-eyebrow">By the Numbers</span>
+            <h2 className="jobs-heading">TBS at a Glance</h2>
+            <div className="jobs-heading-divider"></div>
           </div>
-          <div className="sign-content">
-            <h1 className="sign-established">
-              700+
-            </h1>
-            <h1 className="sign-established-text">
-              Traffic Signs Installed</h1>
+          <div className="jobs-stats-grid">
+            <div className="jobs-stat-card">
+              <span className="jobs-stat-value">2019</span>
+              <span className="jobs-stat-label">Year Established</span>
             </div>
-            <div className="plan-content">
-              <h1 className="plan-established">
-                150+
-                </h1>
-                <h1 className="plan-established-text">
-                  Traffic Control Plans Designed</h1>
-                  </div>
-                  <div className="control-job-content">
-                    <h1 className="control-job-established">
-                      20,000+
-                      </h1>
-                      <h1 className="control-job-established-text">
-                        Traffic Control Jobs Completed</h1>
-                        </div>
+            <div className="jobs-stat-card">
+              <span className="jobs-stat-value">700+</span>
+              <span className="jobs-stat-label">Traffic Signs Installed</span>
+            </div>
+            <div className="jobs-stat-card">
+              <span className="jobs-stat-value">150+</span>
+              <span className="jobs-stat-label">Traffic Control Plans Designed</span>
+            </div>
+            <div className="jobs-stat-card jobs-stat-card--highlight">
+              <span className="jobs-stat-value">20,000+</span>
+              <span className="jobs-stat-label">Traffic Control Jobs Completed</span>
+            </div>
           </div>
-          <div className="hero-dec">
-          <p className="hero-description">
-              Traffic & Barrier Solutions, LLC is a comprehensive traffic management and 
-              safety solutions provider, specializing in a wide range of services to ensure 
-              the efficient flow of traffic and the protection of both motorists and pedestrians. 
-              From expert traffic control planning and implementation to the installation of durable 
-              bollards and the manufacturing and installation of high-quality traffic signs, our
-               experienced team is dedicated to enhancing safety and minimizing disruptions on roadways, 
-               construction sites, and event venues. Additionally, we offer a diverse selection of 
-               personal protective equipment (PPE) for sale, as well as traffic equipment 
-               rentals and sales, providing our clients with the tools and resources they 
-               need to effectively manage traffic and ensure compliance with regulatory standards.
-                With a commitment to excellence and customer satisfaction, Traffic & Barrier Solutions, LLC
-               is your trusted partner for all your traffic and barrier needs.
-              </p>
-              </div>
-      </section>
+          <div className="jobs-mission">
+            <p className="jobs-mission-text">
+              Traffic &amp; Barrier Solutions, LLC is a comprehensive traffic management and safety solutions
+              provider dedicated to protecting workers, motorists, and pedestrians across the Southeast.
+              From expert traffic control planning to bollard installation, sign manufacturing, PPE sales,
+              and hydrovac excavation — our experienced team delivers results on every job site.
+            </p>
+            <a href="/about-us" className="jobs-mission-link">Learn More About TBS →</a>
+          </div>
+        </section>
         <section className="section-how" id="how">
 <div className="home-services-header">
   <span className="home-services-eyebrow">What We Do</span>
