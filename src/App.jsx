@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate} from 'react-router-dom'
+import VendorInvoicePage from './pages/vendor-invoice';
 import HydrovacWorkOrder from './pages/hydrovac-work-order';
 import DirtRockWorkOrder from './pages/dirt-rock-work-order';
 import HydrovacInvoicing from './pages/billing/hydrovac-invoicing';
@@ -95,6 +96,7 @@ function App() {
 <Navbar />
   <Toaster position='bottom-right' toastOptions={{duration: 2000}} />
   <Routes>
+    <Route path="/vendor-invoice" element={<VendorInvoicePage />} />
     <Route path="/customer-credit-application" element={<CustomerCreditApplication />} />
     <Route path="/applynow" element={<Apply/>}/>
     <Route path="/direct-deposit" element={<DirectDeposit />}/>
