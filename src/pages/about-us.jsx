@@ -2,7 +2,7 @@ import React from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import MapComponent from '../components/AboutMap';
-import HomePhotoGallery from '../components/AboutPhotos';
+import HydrovacGallery from '../components/HydrovacGallery';
 import images from '../utils/tbsImages';
 import '../css/about.css';
 import '../css/header.css';
@@ -101,15 +101,13 @@ const About = () => {
         </div>
       </section>
 
-      {/* Map + Gallery */}
-      <section className="about-map-gallery">
-        <div className="about-map-gallery__map">
-          <MapComponent />
-        </div>
-        <div className="about-map-gallery__photos">
-          <HomePhotoGallery />
-        </div>
+      {/* Map */}
+      <section className="about-map-section">
+        <MapComponent />
       </section>
+
+      {/* Hydrovac Gallery */}
+      <HydrovacGallery />
 
       <Footer />
     </div>
