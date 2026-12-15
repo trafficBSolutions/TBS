@@ -261,6 +261,12 @@
   justify-content: center;
 }
 
+/* Map standalone section */
+.about-map-section {
+  background: #000;
+  border-top: 1px solid #1e1e1e;
+}
+
 /* Existing gallery classes — keep working */
 .gallery-container {
   width: 100%;
