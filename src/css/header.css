@@ -64,7 +64,7 @@
 
   .main-nav-list {
     display: flex;
-    gap: 7rem; /* Spacing between list items */
+    gap: 3.5rem;
 }
 
 .main-nav-link {
@@ -80,23 +80,30 @@
   .sub-nav-list {
     display: none;
     position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
     background-color: #333;
     padding: 1rem;
     line-height: 1.8rem;
     text-decoration: none;
     text-align: center;
     flex-direction: column;
-    box-shadow: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
     border-radius: 6px;
     z-index: 1000;
     list-style: none;
-    min-width: 260px;
+    min-width: 240px;
+    white-space: nowrap;
   }
   .sub-main-nav-link-view {
     color: #FAF0CA;
     
   }
   /* Display the services list when hovering over the parent "Services" item */
+  .main-nav-list > li {
+    position: relative;
+  }
   .main-nav-list li:hover .sub-nav-list {
     display: flex;
     text-decoration: none;
