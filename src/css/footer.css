@@ -1,327 +1,225 @@
-  /**************************/
-  /* FOOTER */
-  /**************************/
-  
-  .footer {
-    background-image: url(../assets/bollards/asphalt.jpg);
-    padding: 20px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    flex-wrap: wrap;
+/* ================================
+   FOOTER — Modern Dark Theme
+   ================================ */
+
+.footer {
+  background: #0d0d0d;
+  border-top: 3px solid rgb(236, 77, 7);
+  padding: 64px 40px 48px;
 }
-.site-footer__inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 40px;
-  width: 100%;
+
+.footer__inner {
+  max-width: 1200px;
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 48px;
+  align-items: start;
 }
-.tbs-logo, .trademark-img {
-  width: 120px;
-    height: auto;
+
+/* Brand column */
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
-.footer-title {
-  font-size: 3rem;
-  margin-bottom: 10px;
-  color: #FAF0CA;
-  text-align: center;
+
+.footer__logo {
+  width: 160px;
+  height: auto;
 }
-.footer-navigate {
+
+.footer__tagline {
+  font-size: 0.88rem;
+  color: #888;
+  line-height: 1.65;
+  max-width: 220px;
+}
+
+.footer__social {
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.footer__social-link:hover {
+  background: rgb(236, 77, 7);
+  border-color: rgb(236, 77, 7);
+}
+
+.footer__social-link img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+/* Columns */
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer__col-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(236, 77, 7);
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #222;
+}
+
+.footer__links {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 10px;
 }
-.footer-navigate li {
+
+.footer__links a {
+  font-size: 0.88rem;
+  color: #999;
+  text-decoration: none;
+  transition: color 0.2s;
+  line-height: 1.4;
+}
+
+.footer__links a:hover {
+  color: #fff;
+}
+
+/* Contact list */
+.footer__contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.footer__contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.footer__contact-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.footer__contact-list a {
+  font-size: 0.88rem;
+  color: #999;
+  text-decoration: none;
+  line-height: 1.5;
+  transition: color 0.2s;
+}
+
+.footer__contact-list a:hover {
+  color: #fff;
+}
+
+/* Safety note */
+.footer__safety {
+  margin-top: 8px;
+  padding: 12px 14px;
+  background: #1a1a1a;
+  border-left: 3px solid rgb(236, 77, 7);
+  border-radius: 0 6px 6px 0;
+}
+
+.footer__safety-text {
+  font-size: 0.8rem;
+  color: #888;
+  line-height: 1.55;
   margin: 0;
 }
-.footer-nav-link {
-  text-decoration: none;
-  color: #ffffff;
-  font-size: 2rem;
-  font-weight: 500;
-  transition: color .3s ease;
+
+.footer__safety-text strong {
+  color: rgb(236, 77, 7);
 }
-.footer-nav-link-view {
-  text-decoration: none;
-  color: #ffcb9e;
-  font-size: 2rem;
-  font-weight: 500;
-  transition: color .3s ease;
-}
-.footer-nav-link:hover,
-.contact-info a:hover {
-  color: #ffcb9e;
-  background-color: #333; /* Background color for the dropdown */
-}
-.footer-contact {
-  text-align: right;
-  font-size: 1.2rem;
-  color: #ffffff;
-}
-.contact-info {
-  margin-top: 10px;
-  font-size: 1.4rem;
-  text-align: center;
-}
-.contact-info a {
-  display: block;
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 2rem;
-  margin-bottom: 5px;
-  transition: color .3s;
-}
-.social-icons{
+
+/* Bottom bar */
+.footer__bottom {
+  background: #000;
+  border-top: 1px solid #1a1a1a;
+  padding: 16px 40px;
   display: flex;
-  gap: 15px;
-  justify-content: flex-start;
-  flex-direction: row;
+  justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.social-icon {
-  margin-right: 1.2rem;
+
+.footer__bottom p {
+  font-size: 0.8rem;
+  color: #555;
+  margin: 0;
 }
-.social-icon img {
-  width: 40px;
-  height: auto;
+
+.footer__bottom a {
+  color: #888;
+  text-decoration: none;
+  transition: color 0.2s;
 }
-.footer-copyright {
-  background-color: #000000;
+
+.footer__bottom a:hover {
   color: #fff;
-  padding: 10px 0;
-  text-align: center;
 }
-.footer-copy-p {
-  font-size: 1.5rem;
-}
-.statement, .trademark-warning {
-  color: #ffffff;
-  font-size: 2rem;
-  height: auto;
-}
-.safety-b {
-  color: #FAF0CA;
-}
-.warning-trade {
-  color: #ff0000;
-  height: auto;
-}
-.statement-box {
-  padding: 2rem;
-}
-.footer-face {
-  color: #FAF0CA;
-}
-.footer-face:hover {
-  color:aliceblue;
-  background-color: #333;
-}
-@media screen and (min-width: 1200px) and (max-width: 1800px) and (orientation: landscape) {
-  .site-footer__inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-    width: 100%;
-    margin: 0 auto;
-  }
-  .statement, .trademark-warning {
-    font-size: 1.3rem; 
-}
-.footer-title {
-  font-size: 2rem;
-}
-.social-icons {
-  gap: 10px;
-}
-.footer-nav-link {
-  font-size: 1.5rem;
-}
-.footer-nav-link-view {
-  font-size: 1.5rem;
-}
-  .statement-box {
-    font-size: 1.5rem;
-    padding: 0;
-  }
-  .tbs-logo, .trademark-img {
-    width: 90px;
 
-  }
-  .contact-info a {
-    font-size: 1.3rem;
-  }
-}
-@media screen and (max-width: 1200px) and (orientation: landscape) {
-  .site-footer__inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 10px;
-    width: 100%;
-    margin: 0 auto;
-  }
-  .statement, .trademark-warning {
-    font-size: 1rem; 
-}
-.footer-title {
-  font-size: 1.5rem;
-}
-.social-icons {
-  gap: 10px;
-}
-.footer-nav-link {
-  font-size: 1rem;
-}
-  .statement-box {
-    font-size: 1.5rem;
-    padding: 0;
-  }
-  .tbs-logo, .trademark-img {
-    width: 90px;
+/* ================================
+   RESPONSIVE
+   ================================ */
 
-  }
-  .contact-info a {
-    font-size: 1rem;
-  }
-  .social-icons {
-    display: block;
-  }
-  .footer-nav-link-view {
-    font-size: 1rem;
-  }
-  .footer-copy-p {
-    font-size: 1.2rem;
+@media (max-width: 1024px) {
+  .footer__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
   }
 }
-@media screen and (max-width: 1200px) and (orientation: portrait) {
+
+@media (max-width: 640px) {
   .footer {
-    display: block;
-    margin: 0 auto;
-  }
-    .site-footer__inner {
-    display: block;
-    margin: 0 auto;
+    padding: 48px 20px 36px;
   }
 
-  .tbs-logo, .trademark-img {
-    width: 100%;
-    margin: 0 auto;
-    justify-content: center;
-    display: flex;
-    text-align: center;
-    max-width: 200px;
-  }
-  .social-icons {
-    display: block;
-    margin: 0 auto;
-    text-align: center;
-  }
-  .footer-navigate {
-    display: block;
-    text-align: center;
-  }
-  .statement-box {
-    font-size: 1.5rem;
-    padding: 0;
-  }
-  
-}
-@media screen and (min-width: 320px) and (max-width: 640px) and (orientation: portrait) {
-  .footer-title {
-    font-size: 2rem;
-  }
-  .footer-nav-link, .footer-nav-link-view  {
-    line-height: 1.2;
-    font-size: 1.3rem;
-  }
-  .footer-contact {
-    margin: 10px 0;
-  }
-  .contact-info a {
-    line-height: 1.2;
-    font-size: 1.3rem;
+  .footer__inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 
-  .contact-info {
-    padding: 0;
+  .footer__logo {
+    width: 130px;
   }
-  .statement, .trademark-warning {
-    font-size: 1.2rem;
-    margin: 10px 0;
+
+  .footer__tagline {
+    max-width: 100%;
+  }
+
+  .footer__bottom {
+    padding: 14px 20px;
+    flex-direction: column;
     text-align: center;
-  }
-  .tbs-logo, .trademark-img {
-    max-width: 150px;
-    margin-bottom: 10px;
-  }
-  .footer-copy-p {
-    font-size: 1rem;
+    gap: 4px;
   }
 }
-@media screen and (max-width:320px) and (orientation: landscape) {
-  .footer {
-    display: block;
-    margin: 0 auto;
-  }
-    .site-footer__inner {
-    display: block;
-    margin: 0 auto;
-  }
-  .tbs-logo, .trademark-img {
-    height: auto;
-    width: 100%;
-    margin: 0 auto;
-  }
-  .social-icons {
-    display: block;
-    margin: 0 auto;
-    text-align: center;
-  }
-  .footer-navigate {
-    display: block;
-    text-align: center;
-  }
-  .statement-box {
-    font-size: 1.5rem;
-    padding: 0;
-  }
-  }
-@media screen and (max-width:320px) and (orientation: portrait) {
-.footer {
-  display: block;
-  margin: 0 auto;
-}
-  .site-footer__inner {
-  display: block;
-  margin: 0 auto;
-}
-.tbs-logo, .trademark-img {
-  height: auto;
-  width: 100%;
-  margin: 0 auto;
-}
-.social-icons {
-  display: block;
-}
-.footer-navigate {
-  display: block;
-  text-align: center;
-}
-.statement-box {
-  font-size: 1.5rem;
-  padding: 0;
-}
-.footer-nav-link {
-  font-size: 1.5rem;
-}
-.footer-nav-link-view {
-  font-size: 1.5rem;
-}
-}
-  
