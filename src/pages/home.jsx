@@ -280,6 +280,11 @@ export default function Home() {
               </div>
       </section>
         <section className="section-how" id="how">
+<div className="home-services-header">
+  <span className="home-services-eyebrow">What We Do</span>
+  <h2 className="home-services-title">Our Services</h2>
+  <div className="home-services-divider"></div>
+</div>
 <div className="home-services">
   <div className="traffic-services">
   <div className="background-how">
@@ -309,7 +314,7 @@ export default function Home() {
     <li>Speed Control Measures</li>
     <li>Advanced Warning Signs</li>
 </div>
-<button href="/traffic-control-services" className="btn -- btn-traffic">Traffic Control Services</button>
+<a href="/traffic-control-services" className="btn-traffic">Traffic Control Services →</a>
 </div>
     </div>
     <div className="man-services">
@@ -334,7 +339,7 @@ export default function Home() {
     <li>Sign Post Installation & Repair</li>
     <li>Construction Zone Safety Products</li>
 </div>
-<button  className="btn -- btn-product">Product Services</button>
+<a href="/product-services" className="btn-product">Product Services →</a>
 </div>
 </div>
       
