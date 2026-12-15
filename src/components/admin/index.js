@@ -21,3 +21,4 @@ export { default as QuotesView } from './QuotesView';
 export { default as AdminTopBar } from './AdminTopBar';
 export { default as AdminCalendar } from './AdminCalendar';
 export { default as AdminViewRenderer } from './AdminViewRenderer';
+export { default as VendorInvoicesView } from './VendorInvoicesView';
