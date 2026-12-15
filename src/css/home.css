@@ -1737,3 +1737,133 @@ body {
   .new-customer-btn { font-size: 1.4rem; padding: 13px 22px; width: 100%; justify-content: center; }
   .new-customer-actions { flex-direction: column; align-items: center; }
 }
+
+/* Vendor Invoice Home Section */
+.section-vendor-invoice {
+  position: relative;
+  background: #0d0d0d;
+  padding: 60px 20px;
+  text-align: center;
+  overflow: hidden;
+}
+.section-vendor-invoice::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(239, 173, 118, 0.1) 0%, transparent 60%),
+    linear-gradient(to right, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+  z-index: 0;
+}
+.section-vendor-invoice::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(to right, transparent, #efad76, transparent);
+  z-index: 1;
+}
+.vendor-invoice-container {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.vendor-invoice-eyebrow {
+  display: inline-block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #efad76;
+  font-family: Arial, sans-serif;
+  margin-bottom: 14px;
+  padding: 4px 14px;
+  border: 1px solid rgba(239, 173, 118, 0.4);
+  border-radius: 20px;
+  background: rgba(239, 173, 118, 0.08);
+}
+.vendor-invoice-icon {
+  font-size: 4.4rem;
+  margin-bottom: 12px;
+  display: block;
+  filter: drop-shadow(0 0 12px rgba(239, 173, 118, 0.5));
+}
+.vendor-invoice-title {
+  font-size: 3.4rem;
+  color: #fff;
+  font-family: "Barlow";
+  margin-bottom: 1.2rem;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+.vendor-invoice-title span {
+  color: #efad76;
+}
+.vendor-invoice-divider {
+  width: 60px;
+  height: 3px;
+  background: #efad76;
+  margin: 0 auto 2.4rem;
+  border-radius: 2px;
+}
+.vendor-invoice-text {
+  font-size: 1.55rem;
+  color: #bbb;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.75;
+  margin-bottom: 2.4rem;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.vendor-invoice-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.vendor-invoice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.55rem;
+  font-weight: 700;
+  padding: 15px 34px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  font-family: Arial, sans-serif;
+  letter-spacing: 0.3px;
+}
+.vendor-invoice-btn--pdf {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+.vendor-invoice-btn--pdf:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+.vendor-invoice-btn--submit {
+  background: #efad76;
+  color: #1a1a1a;
+  border: 2px solid #efad76;
+  box-shadow: 0 4px 20px rgba(239, 173, 118, 0.4);
+}
+.vendor-invoice-btn--submit:hover {
+  background: #e09a5a;
+  border-color: #e09a5a;
+  box-shadow: 0 6px 24px rgba(239, 173, 118, 0.55);
+  transform: translateY(-2px);
+}
+@media screen and (max-width: 640px) {
+  .section-vendor-invoice { padding: 44px 16px; }
+  .vendor-invoice-title { font-size: 2.4rem; }
+  .vendor-invoice-text { font-size: 1.35rem; }
+  .vendor-invoice-btn { font-size: 1.4rem; padding: 13px 22px; width: 100%; justify-content: center; }
+  .vendor-invoice-actions { flex-direction: column; align-items: center; }
+}
