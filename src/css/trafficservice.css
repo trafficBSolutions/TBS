@@ -1,377 +1,338 @@
-.page-traffic-banner-title {
-    font-size: 7rem;
-    font-weight: 600;
-    color: #333333;
-    margin-bottom: 20px;
-    margin-top: 20px;
-    text-align: center;
-}
-.traffic-con-h2 {
-    font-size: 6rem;
-    font-weight: 600;
-    color: #ffffff;
-    margin: 20px;
-    text-align: center;
-    text-shadow: 3px 3px 0 #000000
-    ;
-}
-.traffic-con-services-description {
-    font-size: 4rem;
-    font-weight: 600;
-    color: #ffffff;
-    margin: 20px;
-    text-align: center;
-    text-shadow: 3px 3px 0 #000000
-    ;
-}
-.traffic-con-services {
-    padding: 4rem;
-}
-.section-traffic-service {
-    display: flex;
+/* ================================
+   TRAFFIC CONTROL SERVICES
+   ================================ */
 
-    background: url(../assets/flaggers/TBSWhiteBarricades.svg) no-repeat center center;
-    background-size: cover;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-.traffic-con-services-content {
-    background-color: rgba(0, 0, 0, 0.404);
-    display: flex;
-    padding: 2.5rem 0;
-}
-.traffic-con-services-img {
-    display: block;
-}
-.traffic-service-img{
-    max-width: 800px;
-    border: #e67e22 solid 40px;
-    box-shadow: -3px -3px 0 #efad76, 3px -3px 0 #efad76, -3px 3px 0 #efad76, 3px 3px 0 #efad76;  
-    ;
-    border-radius: 100%;
-}
-/* CSS for the Traffic Control Section */
-.section-traffic-service-button {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px; /* Add some spacing between buttons */
-    padding: 20px;
-    background-color: #f4f4f4;
+/* Hero */
+.tcs-hero {
+  position: relative;
+  height: 82vh;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
 }
 
-.traffic-con-services-button {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    width: 250px; /* Set a consistent width */
-    height: 350px; /* Set a consistent height */
-    background-color: #fff;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    text-align: center;
+.tcs-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.4;
 }
 
-.flagger-img {
-    max-width: 80%;
-    height: auto;
-    margin-bottom: 15px;
+.tcs-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.75) 100%);
 }
 
-.btn-controller {
-    display: inline-block;
-    padding: 10px 20px;
-    font-size: 1.5rem; /* Adjust font size for button text */
-    color: #fff;
-    text-decoration: none;
-    border-radius: 4px;
-    transition: background-color 0.3s ease;
-    margin-top: auto; /* Align button to the bottom */
-}
-.traffic-services-con-h1 {
-    font-size: 7rem;
-    font-family: "Moveo Sans W00 Bold";
-    font-weight: 600;
-    color: #000000;
-    margin-bottom: 20px;
-    margin-top: 20px;
-    text-align: center;
-    text-shadow: 3px 3px 0 silver
-    ;
-}
-.traffic-services-con-h2 {
-    font-size: 4rem;
-    font-weight: 600;
-    color: #000000;
-    margin-bottom: 20px;
-    margin-top: 20px;
-    text-align: center;
-    text-shadow: 3px 3px 0 silver
-    ;
-}
-.btn-controller:hover {
-    background-color: #d35400;
-}
-@media screen and (min-width: 1200px) and (max-width: 1800px) and (orientation: landscape) {
-    .page-traffic-banner-title {
-        font-size: 6rem;
-    }
-
-    .traffic-con-h2 {
-        font-size: 5rem;
-    }
-    .traffic-con-services-description {
-        font-size: 2rem;
-
-    }
-    .traffic-con-services-content {
-        align-items: center;
-        padding: 1.5rem 0;
-    }
-    .traffic-con-services-img {
-        text-align: center;
-    }
-    .traffic-service-img {
-        max-width: 600px;
-        margin: 0 auto;
-        text-align: center;
-        border: #e67e22 solid 40px;
-    }
-    .traffic-services-con-h1 {
-        font-size: 5rem;
-    }
-    .traffic-services-con-h2 {
-        font-size: 2rem;
-    }
-    .traffic-con-services-button {
-        width: 200px;
-        
-    }
-    .flagger-img {
-        max-width: 150px;
-    }
-    .section-traffic-service-button {
-        gap: 0;
-    }
-}
-@media screen and (max-width: 1200px) and (orientation: landscape) {
-    .page-traffic-banner-title {
-        font-size: 6rem;
-    }
-    .traffic-con-services-content {
-        padding: 1.5rem 0;
-    }
-    .section-traffic-service {
-        margin: 0;
-    }
-    .traffic-con-services {
-        padding: 0;
-    }
-    .traffic-con-h2 {
-        font-size: 1.5rem;
-    }
-    .traffic-con-services-description {
-        font-size: 1.2rem;
-        margin: 10px;
-    }
-    .traffic-con-services-img {
-        text-align: center;
-    }
-    .traffic-service-img {
-        max-width: 250px;
-        margin: 0 auto;
-        text-align: center;
-        border: #e67e22 solid 10px;
-    }
-    .traffic-services-con-h1 {
-        font-size: 5rem;
-    }
-    .traffic-services-con-h2 {
-        font-size: 2rem;
-    }
-    .traffic-con-services-button {
-        width: 200px;
-        
-    }
-    .flagger-img {
-        max-width: 150px;
-    }
-    .section-traffic-service-button {
-        gap: 0;
-    }
-}
-@media screen and (max-width: 1200px) and (orientation: portrait) {
-    .traffic-service-img {
-        max-width: 300px;
-        border: #e67e22 solid 20px;
-    }
-    .traffic-con-h2 {
-        font-size: 3rem;
-    }
-    .traffic-con-services-description {
-        font-size: 1.5rem;
-    }
-    .traffic-con-services {
-        padding: 1rem;
-    }
-    .traffic-con-services-content {
-        align-items: center;
-        justify-self: start;
-    }
-    .section-traffic-service-button {
-        gap: 5px;
-    }
-    .traffic-services-con-h1 {
-        font-size: 5rem;
-    }
-    .traffic-services-con-h2 {
-        font-size: 2rem;
-    }
-    .section-traffic-service {
-        margin: 0;
-    }
+.tcs-hero__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 24px;
+  max-width: 760px;
 }
 
-@media screen and (min-width: 320px) and (max-width: 640px) and (orientation: portrait) {
-    .page-traffic-banner-title {
-        font-size: 4rem;
-    }
-    .traffic-con-services-content {
-        display: block;
-    }
-    .section-traffic-service {
-        padding: 1rem 0;
-        margin: 0;
-    }
-    .traffic-con-services {
-        padding: 0;
-    }
-    .traffic-con-h2 {
-        font-size: 2rem;
-    }
-    .traffic-con-services-description {
-        font-size: 1.5rem;
-    }
-    .traffic-con-services-img {
-        text-align: center;
-    }
-    .traffic-service-img {
-        max-width: 250px;
-        margin: 0 auto;
-        text-align: center;
-        border: #e67e22 solid 10px;
-    }
-    .section-traffic-service-button {
-        display: block;
-    }
-    .traffic-services-con-h1 {
-        font-size: 5rem;
-    }
-    .traffic-services-con-h2 {
-        font-size: 2rem;
-    }
-    .traffic-con-services-button {
-        display: block;
-        width: auto;
-        height: auto;
-        margin: 10px 0;
-    }
-    .flagger-img {
-        max-width: 150px;
-    }
+.tcs-eyebrow,
+.tcs-section-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(236, 77, 7);
+  margin: 0 0 12px;
 }
-@media screen and (max-width: 320px) and (orientation: landscape) {
-    .page-traffic-banner-title {
-        font-size: 4rem;
-    }
-    .traffic-con-services-content {
-        display: block;
-    }
-    .section-traffic-service {
-        padding: 1rem 0;
-        margin: 0;
-    }
-    .traffic-con-services {
-        padding: 0;
-    }
-    .traffic-con-h2 {
-        font-size: 2rem;
-    }
-    .traffic-con-services-description {
-        font-size: 1.5rem;
-    }
-    .traffic-con-services-img {
-        text-align: center;
-    }
-    .traffic-service-img {
-        max-width: 250px;
-        margin: 0 auto;
-        text-align: center;
-        border: #e67e22 solid 10px;
-    }
-    .section-traffic-service-button {
-        display: block;
-    }
-    .traffic-services-con-h1 {
-        font-size: 5rem;
-    }
-    .traffic-services-con-h2 {
-        font-size: 2rem;
-    }
-    .traffic-con-services-button {
-        display: block;
-        width: auto;
-        height: auto;
-        margin: 10px 0;
-    }
-    
+
+.tcs-hero__title {
+  font-size: clamp(2.4rem, 6vw, 4.8rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  margin: 0 0 18px;
+  font-family: 'Barlow', Arial, sans-serif;
 }
-@media screen and (max-width: 320px) and (orientation: portrait) {
-    .page-traffic-banner-title {
-        font-size: 4rem;
-    }
-    .traffic-con-services-content {
-        display: block;
-        padding: 1.5rem 0;
-    }
-    .section-traffic-service {
-        padding: 1rem 0;
-        margin: 0;
-    }
-    .traffic-con-services {
-        padding: 0;
-    }
-    .traffic-con-h2 {
-        font-size: 2rem;
-    }
-    .traffic-con-services-description {
-        font-size: 1.5rem;
-    }
-    .traffic-con-services-img {
-        text-align: center;
-    }
-    .traffic-service-img {
-        max-width: 220px;
-        margin: 0 auto;
-        text-align: center;
-        border: #e67e22 solid 10px;
-    }
-    .section-traffic-service-button {
-        display: block;
-    }
-    .traffic-services-con-h1 {
-        font-size: 4rem;
-    }
-    .traffic-services-con-h2 {
-        font-size: 2rem;
-    }
-    .traffic-con-services-button {
-        display: block;
-        width: auto;
-        height: auto;
-        margin: 10px 0;
-    }
-    
+
+.tcs-hero__sub {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: #ccc;
+  margin: 0 0 28px;
+  line-height: 1.6;
+}
+
+.tcs-hero__cta {
+  display: inline-block;
+  padding: 14px 32px;
+  background: rgb(236, 77, 7);
+  color: #fff;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.tcs-hero__cta:hover {
+  opacity: 0.85;
+}
+
+/* Stats Strip */
+.tcs-stats-strip {
+  display: flex;
+  background: rgb(236, 77, 7);
+  flex-wrap: wrap;
+}
+
+.tcs-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 48px;
+  border-right: 1px solid rgba(255,255,255,0.2);
+  flex: 1;
+  min-width: 140px;
+}
+
+.tcs-stat:last-child {
+  border-right: none;
+}
+
+.tcs-stat__value {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+  font-family: 'Barlow', Arial, sans-serif;
+}
+
+.tcs-stat__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  margin-top: 6px;
+  text-align: center;
+}
+
+/* Shared */
+.tcs-section-title {
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 20px;
+  font-family: 'Barlow', Arial, sans-serif;
+}
+
+.tcs-divider {
+  width: 52px;
+  height: 4px;
+  background: rgb(236, 77, 7);
+  border-radius: 2px;
+  margin-bottom: 24px;
+}
+
+/* Intro */
+.tcs-intro {
+  background: #0d0d0d;
+  padding: 80px 24px;
+}
+
+.tcs-intro__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 64px;
+  align-items: center;
+}
+
+.tcs-intro__body {
+  font-size: 1.05rem;
+  color: #bbb;
+  line-height: 1.75;
+  margin: 0 0 16px;
+}
+
+.tcs-intro__img-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 3px solid rgb(236, 77, 7);
+}
+
+.tcs-intro__img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Service Cards */
+.tcs-cards-section {
+  background: #111;
+  padding: 80px 24px;
+  border-top: 1px solid #1e1e1e;
+}
+
+.tcs-cards-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.tcs-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-top: 48px;
+  text-align: left;
+}
+
+.tcs-card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-top: 4px solid rgb(236, 77, 7);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tcs-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.5);
+}
+
+.tcs-card__img-wrap {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: #111;
+}
+
+.tcs-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.tcs-card:hover .tcs-card__img {
+  transform: scale(1.04);
+}
+
+.tcs-card__body {
+  padding: 24px 22px 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.tcs-card__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 10px;
+}
+
+.tcs-card__desc {
+  font-size: 0.9rem;
+  color: #999;
+  line-height: 1.65;
+  margin: 0 0 20px;
+  flex: 1;
+}
+
+.tcs-card__btn {
+  display: inline-block;
+  padding: 11px 20px;
+  background: rgb(236, 77, 7);
+  color: #fff;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: opacity 0.2s;
+  align-self: flex-start;
+}
+
+.tcs-card__btn:hover {
+  opacity: 0.85;
+}
+
+/* CTA Strip */
+.tcs-cta-strip {
+  background: #0d0d0d;
+  border-top: 1px solid #222;
+  padding: 52px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.tcs-cta-strip__text {
+  font-size: 1.2rem;
+  color: #ccc;
+  margin: 0;
+}
+
+.tcs-cta-strip__btn {
+  padding: 13px 32px;
+  background: transparent;
+  border: 2px solid rgb(236, 77, 7);
+  color: rgb(236, 77, 7);
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tcs-cta-strip__btn:hover {
+  background: rgb(236, 77, 7);
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .tcs-intro__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .tcs-intro__img-wrap {
+    display: none;
+  }
+
+  .tcs-cards-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .tcs-hero {
+    height: 70vh;
+  }
+
+  .tcs-stat {
+    padding: 18px 20px;
+  }
+
+  .tcs-intro {
+    padding: 52px 16px;
+  }
+
+  .tcs-cards-section {
+    padding: 52px 16px;
+  }
+
+  .tcs-cards-grid {
+    grid-template-columns: 1fr;
+  }
 }
