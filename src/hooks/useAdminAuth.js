@@ -10,7 +10,7 @@ const EMAIL_SETS = {
     'tbsolutions1999@gmail.com', 'tbsolutions9@gmail.com',
     'tbsolutions4@gmail.com', 'materialworx2@gmail.com'
   ]),
-  discipline: new Set(['tbsolutions4@gmail.com', 'tbsolutions9@gmail.com']),
+  discipline: new Set(['tbsolutions4@gmail.com', 'tbsolutions9@gmail.com', 'materialworx2@gmail.com']),
   empPassword: new Set([
     'tbsolutions9@gmail.com', 'tbsolutions4@gmail.com', 'tbsolutions1999@gmail.com'
   ]),
