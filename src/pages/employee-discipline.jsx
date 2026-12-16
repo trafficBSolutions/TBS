@@ -5,7 +5,7 @@ import Footer from '../components/Footer'
 import RequireStaff from '../components/requireStaff';
 import images from '../utils/tbsImages';
 
-const ALLOWED_EMAILS = new Set(['tbsolutions4@gmail.com', 'tbsolutions9@gmail.com']);
+const ALLOWED_EMAILS = new Set(['tbsolutions4@gmail.com', 'tbsolutions9@gmail.com', 'materialworx2@gmail.com']);
 
 const VIOLATIONS = [
   'Attendance','Tardiness','Safety','Carelessness','Disobedience','Work Quality','Other'
