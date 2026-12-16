@@ -815,7 +815,8 @@ useEffect(() => {
 
     const disciplineEmails = new Set([
       'tbsolutions4@gmail.com',
-      'tbsolutions9@gmail.com'
+      'tbsolutions9@gmail.com',
+      'materialworx2@gmail.com'
     ]);
     setAllowedForDiscipline(disciplineEmails.has(user.email));
 
