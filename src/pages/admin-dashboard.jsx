@@ -164,6 +164,8 @@ const [creditAppsDate, setCreditAppsDate] = useState(new Date());
 const [showCreditApps, setShowCreditApps] = useState(false);
 const [leaveRequests, setLeaveRequests] = useState([]);
 const [leavePage, setLeavePage] = useState(0);
+const [leaveStatusFilter, setLeaveStatusFilter] = useState('pending');
+const [leaveHistory, setLeaveHistory] = useState([]);
 const [pendingShopWos, setPendingShopWos] = useState([]);
 const [shopWoPage, setShopWoPage] = useState(0);
 const [clockedInList, setClockedInList] = useState([]);
@@ -3148,41 +3150,85 @@ selected={
 
 {/* LEAVE REQUESTS SECTION */}
 <section className="admin-section" style={{marginTop:'2rem'}}>
-  <h2 className="admin-plans-title">❌ Leave Requests {leaveRequests.length > 0 && <span style={{color:'#ff9800'}}>({leaveRequests.length} pending)</span>}</h2>
-  {leaveRequests.length === 0 && <p style={{color:'#888',padding:'1rem'}}>No pending leave requests.</p>}
-  {leaveRequests.length > 0 && (() => {
-    const lrPages = Math.ceil(leaveRequests.length / 2);
-    const lrSlice = leaveRequests.slice(leavePage * 2, leavePage * 2 + 2);
-    return (
-      <>
-        <div className="job-info-list">
-          {lrSlice.map((lr) => (
-            <div key={lr._id} className="job-card">
-              <h4 className="job-company">{lr.employeeName}</h4>
-              <p><strong>Position:</strong> {lr.position}</p>
-              <p><strong>Supervisor:</strong> {lr.supervisor}</p>
-              <p><strong>Leave Type:</strong> {lr.leaveType}{lr.otherLeaveType ? ` - ${lr.otherLeaveType}` : ''}</p>
-              <p><strong>Dates:</strong> {lr.startDate} to {lr.endDate} ({lr.totalDays} days)</p>
-              <p><strong>Reason:</strong> {lr.reason}</p>
-              <p><strong>Submitted:</strong> {new Date(lr.createdAt).toLocaleString()}</p>
-              <div style={{display:'flex',gap:'8px',marginTop:'10px'}}>
-                <button className="btn" style={{background:'#4CAF50',color:'#fff'}} onClick={() => handleLeaveApprove(lr._id)}>✅ Approve</button>
-                <button className="btn" style={{background:'#f44336',color:'#fff'}} onClick={() => handleLeaveDeny(lr._id)}>❌ Deny</button>
-              </div>
+  <h2 className="admin-plans-title">🏖️ Leave Requests {leaveRequests.length > 0 && <span style={{color:'#ff9800'}}>({leaveRequests.length} pending)</span>}</h2>
+  <div style={{display:'flex',gap:'8px',marginBottom:'1rem',flexWrap:'wrap'}}>
+    <button className={`btn ${leaveStatusFilter === 'pending' ? 'active' : ''}`} onClick={() => { setLeaveStatusFilter('pending'); setLeavePage(0); fetchLeaveRequests(); }}>⏳ Pending</button>
+    <button className={`btn ${leaveStatusFilter === 'approved' ? 'active' : ''}`} onClick={async () => { setLeaveStatusFilter('approved'); setLeavePage(0); try { const r = await axios.get('/leave-requests?status=approved'); setLeaveHistory(r.data || []); } catch(e) {} }}>✅ Approved</button>
+    <button className={`btn ${leaveStatusFilter === 'denied' ? 'active' : ''}`} onClick={async () => { setLeaveStatusFilter('denied'); setLeavePage(0); try { const r = await axios.get('/leave-requests?status=denied'); setLeaveHistory(r.data || []); } catch(e) {} }}>❌ Denied</button>
+  </div>
+  {leaveStatusFilter === 'pending' && (
+    <>
+      {leaveRequests.length === 0 && <p style={{color:'#888',padding:'1rem'}}>No pending leave requests.</p>}
+      {leaveRequests.length > 0 && (() => {
+        const lrPages = Math.ceil(leaveRequests.length / 2);
+        const lrSlice = leaveRequests.slice(leavePage * 2, leavePage * 2 + 2);
+        return (
+          <>
+            <div className="job-info-list">
+              {lrSlice.map((lr) => (
+                <div key={lr._id} className="job-card">
+                  <h4 className="job-company">{lr.employeeName}</h4>
+                  <p><strong>Position:</strong> {lr.position}</p>
+                  <p><strong>Supervisor:</strong> {lr.supervisor}</p>
+                  <p><strong>Leave Type:</strong> {lr.leaveType}{lr.otherLeaveType ? ` - ${lr.otherLeaveType}` : ''}</p>
+                  <p><strong>Dates:</strong> {lr.startDate} to {lr.endDate} ({lr.totalDays} days)</p>
+                  <p><strong>Reason:</strong> {lr.reason}</p>
+                  <p><strong>Submitted:</strong> {new Date(lr.createdAt).toLocaleString()}</p>
+                  <div style={{display:'flex',gap:'8px',marginTop:'10px'}}>
+                    <button className="btn" style={{background:'#4CAF50',color:'#fff'}} onClick={() => handleLeaveApprove(lr._id)}>✅ Approve</button>
+                    <button className="btn" style={{background:'#f44336',color:'#fff'}} onClick={() => handleLeaveDeny(lr._id)}>❌ Deny</button>
+                  </div>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-        {lrPages > 1 && (
-          <div style={{display:'flex',alignItems:'center',gap:'8px',marginTop:'8px'}}>
-            <button disabled={leavePage === 0} onClick={() => setLeavePage(p => p - 1)} style={{padding:'4px 10px',borderRadius:'4px',border:'1px solid #ccc',background:leavePage===0?'#eee':'#fff',cursor:leavePage===0?'not-allowed':'pointer'}}>&laquo; Prev</button>
-            <span style={{fontSize:'13px',color:'#555'}}>Page {leavePage + 1} of {lrPages}</span>
-            <button disabled={leavePage + 1 >= lrPages} onClick={() => setLeavePage(p => p + 1)} style={{padding:'4px 10px',borderRadius:'4px',border:'1px solid #ccc',background:leavePage+1>=lrPages?'#eee':'#fff',cursor:leavePage+1>=lrPages?'not-allowed':'pointer'}}>Next &raquo;</button>
-          </div>
-        )}
-      </>
-    );
-  })()}
-  </section>
+            {lrPages > 1 && (
+              <div style={{display:'flex',alignItems:'center',gap:'8px',marginTop:'8px'}}>
+                <button disabled={leavePage === 0} onClick={() => setLeavePage(p => p - 1)} style={{padding:'4px 10px',borderRadius:'4px',border:'1px solid #ccc',background:leavePage===0?'#eee':'#fff',cursor:leavePage===0?'not-allowed':'pointer'}}>&laquo; Prev</button>
+                <span style={{fontSize:'13px',color:'#555'}}>Page {leavePage + 1} of {lrPages}</span>
+                <button disabled={leavePage + 1 >= lrPages} onClick={() => setLeavePage(p => p + 1)} style={{padding:'4px 10px',borderRadius:'4px',border:'1px solid #ccc',background:leavePage+1>=lrPages?'#eee':'#fff',cursor:leavePage+1>=lrPages?'not-allowed':'pointer'}}>Next &raquo;</button>
+              </div>
+            )}
+          </>
+        );
+      })()}
+    </>
+  )}
+  {(leaveStatusFilter === 'approved' || leaveStatusFilter === 'denied') && (
+    <>
+      {leaveHistory.length === 0 && <p style={{color:'#888',padding:'1rem'}}>No {leaveStatusFilter} leave requests.</p>}
+      {leaveHistory.length > 0 && (() => {
+        const lrPages = Math.ceil(leaveHistory.length / 2);
+        const lrSlice = leaveHistory.slice(leavePage * 2, leavePage * 2 + 2);
+        return (
+          <>
+            <div className="job-info-list">
+              {lrSlice.map((lr) => (
+                <div key={lr._id} className="job-card">
+                  <h4 className="job-company">{lr.employeeName}</h4>
+                  <p><strong>Position:</strong> {lr.position}</p>
+                  <p><strong>Supervisor:</strong> {lr.supervisor}</p>
+                  <p><strong>Leave Type:</strong> {lr.leaveType}{lr.otherLeaveType ? ` - ${lr.otherLeaveType}` : ''}</p>
+                  <p><strong>Dates:</strong> {lr.startDate} to {lr.endDate} ({lr.totalDays} days)</p>
+                  <p><strong>Reason:</strong> {lr.reason}</p>
+                  <p><strong>Submitted:</strong> {new Date(lr.createdAt).toLocaleString()}</p>
+                  {lr.status === 'approved' && <p style={{color:'#4CAF50',fontWeight:'bold'}}>✅ Approved by {lr.approvedBy} on {new Date(lr.approvedAt).toLocaleDateString()}</p>}
+                  {lr.status === 'denied' && <p style={{color:'#f44336',fontWeight:'bold'}}>❌ Denied by {lr.deniedBy} on {new Date(lr.deniedAt).toLocaleDateString()}{lr.denialReason ? ` — ${lr.denialReason}` : ''}</p>}
+                </div>
+              ))}
+            </div>
+            {lrPages > 1 && (
+              <div style={{display:'flex',alignItems:'center',gap:'8px',marginTop:'8px'}}>
+                <button disabled={leavePage === 0} onClick={() => setLeavePage(p => p - 1)} style={{padding:'4px 10px',borderRadius:'4px',border:'1px solid #ccc',background:leavePage===0?'#eee':'#fff',cursor:leavePage===0?'not-allowed':'pointer'}}>&laquo; Prev</button>
+                <span style={{fontSize:'13px',color:'#555'}}>Page {leavePage + 1} of {lrPages}</span>
+                <button disabled={leavePage + 1 >= lrPages} onClick={() => setLeavePage(p => p + 1)} style={{padding:'4px 10px',borderRadius:'4px',border:'1px solid #ccc',background:leavePage+1>=lrPages?'#eee':'#fff',cursor:leavePage+1>=lrPages?'not-allowed':'pointer'}}>Next &raquo;</button>
+              </div>
+            )}
+          </>
+        );
+      })()}
+    </>
+  )}
+</section>
 {/* PENDING SHOP WORK ORDERS SECTION */}
 {allowedForShopWo && pendingShopWos.length > 0 && (
 <section className="admin-section" style={{marginTop:'2rem'}}>
