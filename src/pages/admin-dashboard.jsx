@@ -214,7 +214,7 @@ const canEditHoursEmails = new Set(['tbsolutions9@gmail.com', 'tbsolutions4@gmai
 const canEditHours = canEditHoursEmails.has(JSON.parse(localStorage.getItem('adminUser') || '{}').email);
 
 // Admins restricted from Purpose, Clock In/Out, Write Up, and Add Points in PIN Manager
-const restrictedPinEmails = new Set(['materialworx2@gmail.com', 'tbsolutions77@gmail.com', 'tbsolutions14@gmail.com']);
+const restrictedPinEmails = new Set(['tbsolutions77@gmail.com', 'tbsolutions14@gmail.com']);
 const isPinRestricted = restrictedPinEmails.has(JSON.parse(localStorage.getItem('adminUser') || '{}').email);
 
 
@@ -251,7 +251,7 @@ const salaryAdminEmails = new Set([
 ]);
 
 // Admins who get a personal time clock widget (clock in/out only, no admin view)
-const personalClockEmails = new Set(['materialworx2@gmail.com',
+const personalClockEmails = new Set([
       'tbsolutions4@gmail.com']);
 // Hourly admins who can view their own weekly hours
 const hourlyAdminEmails = new Set(['tbsolutions66@gmail.com']);
