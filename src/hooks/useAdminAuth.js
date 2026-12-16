@@ -34,7 +34,7 @@ const EMAIL_SETS = {
     'tbsolutions9@gmail.com', 'tbsolutions4@gmail.com',
     'tbsolutions1999@gmail.com', 'tbsolutions1995@gmail.com', 'materialworx2@gmail.com'
   ]),
-  personalClock: new Set(['materialworx2@gmail.com']),
+  personalClock: new Set([]),
   hourlyAdmin: new Set(['tbsolutions66@gmail.com']),
   invoiceStats: new Set([
     'tbsolutions9@gmail.com', 'tbsolutions4@gmail.com', 'materialworx2@gmail.com',
