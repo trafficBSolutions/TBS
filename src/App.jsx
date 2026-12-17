@@ -14,6 +14,8 @@ import ShopWorkOrderLog from './pages/shop-work-order-log';
 import TimeClockKiosk from './pages/time-clock-kiosk';
 import axios from 'axios';
 import RescheduleJob from './pages/RescheduleJob';
+import RescheduleHydrovac from './pages/RescheduleHydrovac';
+import CancelHydrovac from './pages/cancel-hydrovac';
 import Navbar from './components/Navbar';
 import { Toaster } from 'react-hot-toast'
 import RequireAdmin from './utils/requireAdmin';
@@ -114,6 +116,8 @@ function App() {
   />
     <Route path="/trafficcontrol" element={<TrafficControl/>}/>
     <Route path="/reschedule-job/:id" element={<RescheduleJob />} />
+    <Route path="/reschedule-hydrovac/:id" element={<RescheduleHydrovac />} />
+    <Route path="/cancel-hydrovac/:id" element={<CancelHydrovac />} />
     <Route path="/trafficplanning" element={<TrafficPlan/>}/>
     <Route path="/rentals" element={<Rentals/>}/>
     <Route path="/ppe" element={<PPE/>}/>
