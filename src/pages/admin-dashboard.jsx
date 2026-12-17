@@ -162,6 +162,7 @@ const [hydrovacWoSaveMsg, setHydrovacWoSaveMsg] = useState('');
 const [creditApps, setCreditApps] = useState([]);
 const [creditAppsDate, setCreditAppsDate] = useState(new Date());
 const [showCreditApps, setShowCreditApps] = useState(false);
+const [showVendorInvoices, setShowVendorInvoices] = useState(false);
 const [leaveRequests, setLeaveRequests] = useState([]);
 const [leavePage, setLeavePage] = useState(0);
 const [leaveStatusFilter, setLeaveStatusFilter] = useState('pending');
@@ -1162,9 +1163,7 @@ useEffect(() => {
       <button className={`btn ${viewMode === 'hydrovacwo' ? 'active' : ''}`} onClick={() => { setViewMode('hydrovacwo'); fetchMonthlyHydrovacWo(hydrovacWoDate); fetchHydrovacWoForDay(hydrovacWoDate); }}>Hydrovac WOs</button>
       <button className={`btn ${viewMode === 'complaints' ? 'active' : ''}`} onClick={() => setViewMode('complaints')}>Complaints</button>
       <button className={`btn ${viewMode === 'tasks' ? 'active' : ''}`} onClick={() => setViewMode('tasks')}>Tasks</button>
-      {allowedForInvoices && (
-        <button className={`btn ${viewMode === 'vendorinvoices' ? 'active' : ''}`} onClick={() => setViewMode('vendorinvoices')}>Vendor Invoices</button>
-      )}
+
 
       {salaryAdminEmails.has(JSON.parse(localStorage.getItem('adminUser') || '{}').email) && (
         <button className={`btn ${viewMode === 'timeclock' ? 'active' : ''}`} onClick={async () => {
@@ -1932,9 +1931,7 @@ selected={
     </div>
   </>
 )}
-{viewMode === 'vendorinvoices' && (
-  <VendorInvoicesView />
-)}
+
 {viewMode === 'tasks' && (
   <>
     <h3>Tasks on {taskDate?.toLocaleDateString()}</h3>
@@ -2818,10 +2815,11 @@ selected={
     </div>
   )}
   {allowedForInvoices && (
-    <div className="tool-card">
+    <div className="tool-card tool-card--wide">
       <h3>📥 Vendor Invoices</h3>
       <p>View invoices submitted by vendors</p>
-      <button className="invoice-btn" type="button" onClick={() => setViewMode('vendorinvoices')}>Open</button>
+      <button className="invoice-btn" type="button" onClick={() => setShowVendorInvoices(p => !p)}>{showVendorInvoices ? 'Hide' : 'Open'}</button>
+      {showVendorInvoices && <div style={{marginTop:'1rem'}}><VendorInvoicesView /></div>}
     </div>
   )}
     </div>
