@@ -32,7 +32,7 @@ console.log("🔍 GOOGLE_MAPS_API_KEY from constantapi:", GOOGLE_MAPS_API_KEY);
   const initMap = () => {
     if (mapContainerRef.current) {
       const googleMap = new window.google.maps.Map(mapContainerRef.current, {
-        center: { lat: 34.5061, lng: -84.9006 }, // Updated coordinates for 1995 Dews Pond Rd, Calhoun, GA
+        center: { lat: 34.511654, lng: -84.948131 },
         zoom: 15,
         styles: [
           {
